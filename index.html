@@ -3231,9 +3231,10 @@
                         </div>
                     </a>
 
-                    <!-- Key 4: Gmail / Direct Message Modal -->
+                    <!-- Key 4: Gmail / Direct Message Drawer -->
                     <div class="keycap-3d" style="--key-glow: #ef4444;" role="button" tabindex="0"
-                        data-bs-toggle="modal" data-bs-target="#contactPopupModal" aria-label="Gmail / Direct Contact">
+                        data-bs-toggle="offcanvas" data-bs-target="#contactPopupModal" aria-controls="contactPopupModal"
+                        aria-label="Gmail / Direct Contact">
                         <div class="keycap-3d-top">
                             <svg width="38" height="38" viewBox="0 0 24 24"
                                 style="filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.75));">
@@ -3288,69 +3289,82 @@
         </div>
     </div>
 
-    <!-- ================= CONTACT POPUP MODAL ================= -->
-    <div class="modal fade contact-glass-modal" id="contactPopupModal" tabindex="-1" aria-labelledby="contactModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content p-2 p-sm-3">
-                <div class="modal-header border-bottom border-secondary border-opacity-25">
-                    <div>
-                        <span
-                            style="font-family: 'Audiowide', cursive; font-size: 0.65rem; letter-spacing: 2px; color: rgba(255,255,255,0.7); text-transform: uppercase;">
-                            Direct Contact
-                        </span>
-                        <h5 class="modal-title mt-1" id="contactModalLabel" style="font-family: 'Audiowide', cursive;">
-                            Connect with Ravindu</h5>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-                </div>
+    <!-- ================= DIRECT CONTACT DRAWER (OPENS ON GMAIL KEYCAP) ================= -->
+    <div class="offcanvas offcanvas-end project-glass-drawer text-white" tabindex="-1" id="contactPopupModal"
+        aria-labelledby="contactModalLabel">
+        <div class="drawer-grab-handle d-md-none"></div>
+        <div class="offcanvas-header border-bottom border-secondary border-opacity-25 px-4 py-3">
+            <div class="d-flex align-items-center gap-2">
+                <span
+                    style="width: 7px; height: 7px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 8px #ffffff;"></span>
+                <span class="text-uppercase"
+                    style="font-family: 'Audiowide', cursive; font-size: 0.68rem; letter-spacing: 2px; color: #ffffff;"
+                    id="contactModalLabel">
+                    Direct Contact // Get in Touch
+                </span>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
 
-                <div class="modal-body pt-4">
-                    <div
-                        class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 pb-3 border-bottom border-secondary border-opacity-25">
-                        <button type="button" class="email-copy-pill" onclick="copyMyEmail()">
-                            <i class="bi bi-envelope-fill" style="color: #ffffff;"></i>
-                            <span>05ravindu@gmail.com</span>
-                            <span class="copy-badge-status" id="copyStatusBadge">Copy</span>
-                        </button>
+        <div class="offcanvas-body px-4 py-4">
+            <h3 style="font-family: 'Audiowide', cursive; color: #ffffff;" class="mb-2">Connect with Ravindu</h3>
+            <p class="mb-4"
+                style="font-family: 'Raleway', sans-serif; font-size: 0.92rem; line-height: 1.68; color: rgba(255,255,255,0.82);">
+                Have a project in mind, a question, or want to collaborate? Copy my email below or send a direct message
+                right from here.
+            </p>
 
-                        <div class="d-flex gap-3 fs-5">
-                            <a href="https://github.com/Ravindu-Buddhika" target="_blank" aria-label="GitHub"
-                                class="text-white"><i class="bi bi-github"></i></a>
-                            <a href="https://linkedin.com/in/ravindu-buddika-48a761369" target="_blank"
-                                aria-label="LinkedIn" class="text-white"><i class="bi bi-linkedin"></i></a>
-                            <a href="https://t.me/RavinduBuddhika" target="_blank" aria-label="Telegram"
-                                class="text-white"><i class="bi bi-telegram"></i></a>
-                        </div>
-                    </div>
+            <div
+                class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+                <button type="button" class="email-copy-pill" onclick="copyMyEmail()">
+                    <i class="bi bi-envelope-fill" style="color: #ffffff;"></i>
+                    <span>05ravindu@gmail.com</span>
+                    <span class="copy-badge-status" id="copyStatusBadge">Copy</span>
+                </button>
 
-                    <form action="https://api.web3forms.com/submit" method="POST" id="quickContactForm">
-                        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-                        <input type="hidden" name="subject" value="New Portfolio Inquiry from ravindubuddhika.me">
-                        <div class="row g-3">
-                            <div class="col-12 col-sm-6">
-                                <input type="text" name="name" class="form-control contact-glass-input"
-                                    placeholder="Your Name" required>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <input type="email" name="email" class="form-control contact-glass-input"
-                                    placeholder="Your Email" required>
-                            </div>
-                            <div class="col-12">
-                                <textarea name="message" rows="3" class="form-control contact-glass-input"
-                                    placeholder="Write your message to Ravindu..." required></textarea>
-                            </div>
-                            <div class="col-12">
-                                <button type="submit" class="btn py-2 rounded-3 fw-bold w-100"
-                                    style="background: #ffffff; color: #000000; font-size: 0.9rem;">
-                                    Send Message <i class="bi bi-send-fill ms-1"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </form>
+                <div class="d-flex gap-3 fs-5">
+                    <a href="https://github.com/Ravindu-Buddhika" target="_blank" aria-label="GitHub"
+                        class="text-white"><i class="bi bi-github"></i></a>
+                    <a href="https://linkedin.com/in/ravindu-buddika-48a761369" target="_blank" aria-label="LinkedIn"
+                        class="text-white"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://t.me/RavinduBuddhika" target="_blank" aria-label="Telegram" class="text-white"><i
+                            class="bi bi-telegram"></i></a>
                 </div>
             </div>
+
+            <form action="https://api.web3forms.com/submit" method="POST" id="quickContactForm">
+                <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                <input type="hidden" name="subject" value="New Portfolio Inquiry from ravindubuddhika.me">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label small text-white-50 mb-1"
+                            style="font-family: 'Audiowide', cursive; font-size: 0.68rem; letter-spacing: 1px;">YOUR
+                            NAME</label>
+                        <input type="text" name="name" class="form-control contact-glass-input"
+                            placeholder="Enter your name" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small text-white-50 mb-1"
+                            style="font-family: 'Audiowide', cursive; font-size: 0.68rem; letter-spacing: 1px;">YOUR
+                            EMAIL</label>
+                        <input type="email" name="email" class="form-control contact-glass-input"
+                            placeholder="Enter your email address" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small text-white-50 mb-1"
+                            style="font-family: 'Audiowide', cursive; font-size: 0.68rem; letter-spacing: 1px;">MESSAGE</label>
+                        <textarea name="message" rows="4" class="form-control contact-glass-input"
+                            placeholder="Write your message to Ravindu..." required></textarea>
+                    </div>
+                    <div class="col-12 pt-2">
+                        <button type="submit" class="drawer-repo-btn enabled border-0">
+                            <span>Send Message</span>
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -3452,7 +3466,7 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
     <script>
-        // ================= RB BLINKING PRELOADER (4.5 SECONDS + IMAGE PRELOAD) =================
+        // ================= RB BLINKING PRELOADER (3 SECONDS + IMAGE PRELOAD) =================
         (function initRbPreloader() {
             const preloader = document.getElementById('rbPreloaderOverlay');
             if (!preloader) return;
@@ -3484,7 +3498,7 @@
                 img.src = src;
             });
 
-            // Max safety timeout (5.8s) so a slow external image never traps the user
+            // Max safety timeout (4.2s) so a slow external image never traps the user
             const maxSafetyPromise = new Promise(resolve => setTimeout(resolve, 5800));
 
             Promise.race([
@@ -3510,7 +3524,7 @@
 
         function syncDrawerDirections() {
             const isMob = window.innerWidth <= 768;
-            ['projectDetailsDrawer', 'techStackDrawer'].forEach(id => {
+            ['projectDetailsDrawer', 'techStackDrawer', 'contactPopupModal'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.classList.toggle('offcanvas-bottom', isMob);
