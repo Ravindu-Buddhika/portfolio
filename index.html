@@ -35,6 +35,51 @@
             scroll-behavior: smooth;
         }
 
+        /* ================= FULLSCREEN RB BLINKING PRELOADER ================= */
+        .rb-preloader-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background-color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+        }
+
+        .rb-preloader-overlay.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .rb-preloader-icon {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.35));
+            animation: rbLogoBlinkPulse 1.15s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes rbLogoBlinkPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.45));
+            }
+
+            50% {
+                opacity: 0.18;
+                transform: scale(0.94);
+                filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.08));
+            }
+        }
+
         /* ================= STICKY FULL PAGE SLIDES (CURTAIN OVERLAY EFFECT) ================= */
         .sticky-slide-frame {
             position: sticky !important;
@@ -2671,6 +2716,11 @@
 </head>
 
 <body>
+    <!-- ================= FULLSCREEN RB BLINKING PRELOADER ================= -->
+    <div class="rb-preloader-overlay" id="rbPreloaderOverlay" aria-label="Loading Portfolio">
+        <img src="img/rb-titel.png" alt="RB Logo Loading" class="rb-preloader-icon">
+    </div>
+
     <!-- ================= FULL-WIDTH RESPONSIVE GLASS NAVBAR ================= -->
     <nav class="navbar navbar-expand-lg fixed-top navbar-dark py-3">
         <div class="container-fluid px-3 px-lg-4 d-flex align-items-center justify-content-between">
@@ -3402,6 +3452,52 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
     <script>
+        // ================= RB BLINKING PRELOADER (4.5 SECONDS + IMAGE PRELOAD) =================
+        (function initRbPreloader() {
+            const preloader = document.getElementById('rbPreloaderOverlay');
+            if (!preloader) return;
+
+            const minDurationPromise = new Promise(resolve => setTimeout(resolve, 4500));
+
+            const windowLoadPromise = new Promise(resolve => {
+                if (document.readyState === 'complete') {
+                    resolve();
+                } else {
+                    window.addEventListener('load', resolve, { once: true });
+                }
+            });
+
+            // Also preload project gallery images in the background
+            const preloadExtraImages = [
+                'img/portfolio.png',
+                'img/Driveme.png',
+                'img/SECUREAI.png',
+                'img/CLOTHIFY.png',
+                'img/POSIFY.png',
+                'img/Blognext.png',
+                'img/Sandakada mobile (1).png',
+                'img/sandakada mobile (2).png',
+                'img/sandakada mobile (3).png'
+            ];
+            preloadExtraImages.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+
+            // Max safety timeout (5.8s) so a slow external image never traps the user
+            const maxSafetyPromise = new Promise(resolve => setTimeout(resolve, 5800));
+
+            Promise.race([
+                Promise.all([minDurationPromise, windowLoadPromise]),
+                maxSafetyPromise
+            ]).then(() => {
+                preloader.classList.add('is-hidden');
+                setTimeout(() => {
+                    if (preloader.parentNode) preloader.remove();
+                }, 700);
+            });
+        })();
+
         AOS.init();
 
         // Live Typed.js Text inside Frame 2 (Monochrome White)
