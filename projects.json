@@ -162,6 +162,11 @@
 "img/sandakada home.png",
 "img/sandakada delivery.png"
 ],
+"deviceImages": [
+"img/Sandakada mobile (1).png",
+"img/sandakada mobile (2).png",
+"img/sandakada mobile (3).png"
+],
 "sections": [
 {
 "number": "01",
