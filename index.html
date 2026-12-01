@@ -72,6 +72,17 @@
             user-select: none;
         }
 
+        .rb-preloader-status {
+            position: fixed;
+            bottom: 28px;
+            right: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            z-index: 2;
+        }
+
         .rb-preloader-track {
             width: 110px;
             height: 2px;
@@ -93,6 +104,16 @@
             font-size: 0.65rem;
             letter-spacing: 2px;
             color: rgba(255, 255, 255, 0.65);
+        }
+
+        @media (max-width: 768px) {
+            .rb-preloader-status {
+                right: auto;
+                left: 50%;
+                bottom: 28px;
+                transform: translateX(-50%);
+                align-items: center;
+            }
         }
 
         @keyframes rbLogoBlinkPulse {
@@ -3149,6 +3170,8 @@
                     d="M244,640c-.78,.43-1.57,.87-2.37,1.31C239,643,239,643,237,646c-.66-.33-1.32-.66-2-1c2.44-4.76,2.44-4.76,5.06-5.87C242,639,242,639,244,640Z"
                     fill="#494848" />
             </svg>
+        </div>
+        <div class="rb-preloader-status">
             <div class="rb-preloader-track">
                 <div class="rb-preloader-bar" id="rbPreloaderBar"></div>
             </div>
@@ -3947,6 +3970,21 @@
 
             let loadedCount = 0;
             const totalCritical = criticalAssets.length;
+            window.__portfolioImageCache = window.__portfolioImageCache || {};
+            let resolvePreloaderDone;
+            window.__rbPreloaderDonePromise = new Promise((resolve) => {
+                resolvePreloaderDone = resolve;
+            });
+
+            // Keep decoded bitmaps warm in an invisible active DOM node so project switching is 0ms
+            let domImageVault = document.getElementById('criticalDomImageVault');
+            if (!domImageVault && document.body) {
+                domImageVault = document.createElement('div');
+                domImageVault.id = 'criticalDomImageVault';
+                domImageVault.setAttribute('aria-hidden', 'true');
+                domImageVault.style.cssText = 'position:fixed;bottom:0;right:0;width:1px;height:1px;opacity:0.001;pointer-events:none;overflow:hidden;z-index:-9999;';
+                document.body.appendChild(domImageVault);
+            }
 
             function updateProgressUI(count) {
                 const pct = Math.min(100, Math.round((count / totalCritical) * 100));
@@ -3954,9 +3992,24 @@
                 if (pctEl) pctEl.textContent = pct + '%';
             }
 
+            function retainWarmImage(src, isCritical) {
+                const img = new Image();
+                if (isCritical && 'fetchPriority' in img) {
+                    img.fetchPriority = 'high';
+                }
+                img.decoding = 'async';
+                img.alt = '';
+                if (domImageVault) {
+                    img.style.cssText = 'position:absolute;width:1px;height:1px;top:0;left:0;';
+                    domImageVault.appendChild(img);
+                }
+                window.__portfolioImageCache[src] = img;
+                return img;
+            }
+
             function loadAndDecodeImage(src) {
                 return new Promise((resolve) => {
-                    const img = new Image();
+                    const img = retainWarmImage(src, true);
                     let settled = false;
                     const done = () => {
                         if (settled) return;
@@ -3974,20 +4027,28 @@
                     };
                     img.onerror = done; // Never block preloader if a single image fails
                     img.src = src;
+                    if (img.complete && img.naturalWidth > 0) {
+                        if (typeof img.decode === 'function') {
+                            img.decode().then(done).catch(done);
+                        } else {
+                            done();
+                        }
+                    }
                 });
             }
 
             // Minimum 1.2s so the RB pulse animation feels smooth even on instant cache hits
             const minDisplayPromise = new Promise(resolve => setTimeout(resolve, 1200));
             const allCriticalLoadedPromise = Promise.all(criticalAssets.map(loadAndDecodeImage));
-            // Safety fallback cap (8s max) so slow/flaky networks never trap the user
-            const maxSafetyCapPromise = new Promise(resolve => setTimeout(resolve, 8000));
+            // Generous 16s safety cap so slow networks still finish preloading all 8 primary assets cleanly
+            const maxSafetyCapPromise = new Promise(resolve => setTimeout(resolve, 16000));
 
             Promise.race([
                 Promise.all([minDisplayPromise, allCriticalLoadedPromise]),
                 maxSafetyCapPromise
             ]).then(() => {
                 updateProgressUI(totalCritical);
+                if (typeof resolvePreloaderDone === 'function') resolvePreloaderDone();
                 preloader.classList.add('is-hidden');
                 setTimeout(() => {
                     if (preloader.parentNode) preloader.remove();
@@ -3997,8 +4058,8 @@
                 const scheduleIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 400));
                 scheduleIdle(() => {
                     deferredProjectAssets.forEach((src) => {
-                        const bgImg = new Image();
-                        bgImg.decoding = 'async';
+                        if (window.__portfolioImageCache[src]) return;
+                        const bgImg = retainWarmImage(src, false);
                         bgImg.src = src;
                     });
                 });
@@ -4409,6 +4470,20 @@
 
             (async function fetchGitHubStats() {
                 const cacheKey = `gh_lang_stats_3d_${GITHUB_USERNAME}`;
+                const cachedInitial = localStorage.getItem(cacheKey);
+                if (cachedInitial) {
+                    try {
+                        setupSlices(convertTotalsToSlices(JSON.parse(cachedInitial)));
+                    } catch (_) { }
+                }
+
+                // Wait for critical preloader assets to finish so 30+ GitHub API calls don't saturate bandwidth
+                if (window.__rbPreloaderDonePromise) {
+                    try {
+                        await window.__rbPreloaderDonePromise;
+                    } catch (_) { }
+                }
+
                 try {
                     const reposResponse = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`);
                     if (!reposResponse.ok) throw new Error('GitHub API limit reached');
@@ -4717,7 +4792,7 @@
             bsOffcanvas.show();
         }
 
-        (async function initScrollDriven3DProjectsShowcase() {
+        (function initScrollDriven3DProjectsShowcase() {
             const wrapper = document.getElementById('projects-section');
             const rig = document.getElementById('projectsDeviceRig');
             const laptopLayer = document.getElementById('projLaptopLayer');
@@ -4732,19 +4807,7 @@
 
             if (!wrapper || !rig) return;
 
-            let projects = fallbackProjectsData;
-            try {
-                const response = await fetch('./projects.json', { cache: 'no-cache' });
-                if (response.ok) {
-                    const parsed = await response.json();
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        projects = parsed;
-                    }
-                }
-            } catch (err) {
-                console.warn('Using bundled projects fallback:', err);
-            }
-            loadedProjects = projects;
+            loadedProjects = fallbackProjectsData;
 
             if (navDotsContainer) {
                 navDotsContainer.innerHTML = loadedProjects.map((_, i) => `
@@ -4776,6 +4839,7 @@
 
             let activeSlideIndex = 0;
             let screenSliderTimer = null;
+            let slideFadeTimeout = null;
 
             function getDeviceScreenImages(p) {
                 if (!p) return ['img/Driveme.png'];
@@ -4786,8 +4850,17 @@
                 return (Array.isArray(p.images) && p.images.length > 0) ? p.images : ['img/Driveme.png'];
             }
 
+            function applyScreenSrcAndClearFade(targetImgEl, nextSrc, title, slideIdx) {
+                if (targetImgEl.getAttribute('src') !== nextSrc) {
+                    targetImgEl.src = nextSrc;
+                }
+                targetImgEl.alt = `${title} - Preview ${slideIdx + 1}`;
+                targetImgEl.classList.remove('screen-slide-fade-out');
+            }
+
             function setDeviceScreenImage(idx, smoothFade = true) {
-                const p = loadedProjects[activeProjectIdx];
+                const reqProjectIdx = activeProjectIdx;
+                const p = loadedProjects[reqProjectIdx];
                 if (!p) return;
                 const imgs = getDeviceScreenImages(p);
                 activeSlideIndex = ((idx % imgs.length) + imgs.length) % imgs.length;
@@ -4795,17 +4868,22 @@
                 const isPhone = isMobileFormFactorProject(p);
                 const targetImgEl = isPhone ? phoneImg : laptopImg;
 
+                if (slideFadeTimeout) {
+                    clearTimeout(slideFadeTimeout);
+                    slideFadeTimeout = null;
+                }
+
                 if (targetImgEl) {
                     if (smoothFade) {
                         targetImgEl.classList.add('screen-slide-fade-out');
-                        setTimeout(() => {
-                            targetImgEl.src = nextSrc;
-                            targetImgEl.alt = `${p.title} - Preview ${activeSlideIndex + 1}`;
-                            targetImgEl.classList.remove('screen-slide-fade-out');
+                        const targetSlideIdx = activeSlideIndex;
+                        slideFadeTimeout = setTimeout(() => {
+                            slideFadeTimeout = null;
+                            if (activeProjectIdx !== reqProjectIdx) return;
+                            applyScreenSrcAndClearFade(targetImgEl, nextSrc, p.title, targetSlideIdx);
                         }, 180);
                     } else {
-                        targetImgEl.src = nextSrc;
-                        targetImgEl.alt = `${p.title} - Preview ${activeSlideIndex + 1}`;
+                        applyScreenSrcAndClearFade(targetImgEl, nextSrc, p.title, activeSlideIndex);
                     }
                 }
 
