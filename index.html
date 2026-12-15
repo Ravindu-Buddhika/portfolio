@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -67,8 +67,8 @@
             width: 74px;
             height: 74px;
             display: block;
-            filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.35));
-            animation: rbLogoBlinkPulse 1.15s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.12));
+            animation: rbLogoBlinkPulse 2.8s ease-in-out infinite;
             user-select: none;
         }
 
@@ -120,15 +120,15 @@
 
             0%,
             100% {
-                opacity: 1;
-                transform: scale(1);
-                filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.45));
+                opacity: 0.92;
+                transform: scale(0.97);
+                filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.08));
             }
 
             50% {
-                opacity: 0.18;
-                transform: scale(0.94);
-                filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.08));
+                opacity: 1;
+                transform: scale(1.04);
+                filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.16));
             }
         }
 
@@ -154,7 +154,7 @@
         }
 
         #languages-scroll-section.sticky-slide-frame {
-            z-index: 3;
+            z-index: 5;
         }
 
         #skills-section.sticky-slide-frame {
@@ -163,7 +163,7 @@
 
         #projects-section {
             position: relative;
-            z-index: 5;
+            z-index: 3;
             box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.96);
             border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
@@ -192,6 +192,39 @@
             -webkit-backdrop-filter: blur(12px) !important;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             transition: background-color 0.3s ease;
+        }
+
+        .navbar-frame-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 25%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0.55) 75%, transparent 100%);
+            transform: scaleX(0);
+            transform-origin: center;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .navbar-frame-line.is-animating {
+            animation: navbarFrameLineExpand 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes navbarFrameLineExpand {
+            0% {
+                transform: scaleX(0);
+                opacity: 0.85;
+            }
+            55% {
+                transform: scaleX(1);
+                opacity: 0.65;
+            }
+            100% {
+                transform: scaleX(1);
+                opacity: 0;
+            }
         }
 
         .navbar-toggler {
@@ -2783,6 +2816,7 @@
 
     <!-- ================= FULL-WIDTH RESPONSIVE GLASS NAVBAR ================= -->
     <nav class="navbar navbar-expand-lg fixed-top navbar-dark py-3">
+        <div class="navbar-frame-line" id="navbarFrameLine"></div>
         <div class="container-fluid px-3 px-lg-4 d-flex align-items-center justify-content-between">
             <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas"
                 data-bs-target="#mobileGlassNav" aria-controls="mobileGlassNav" aria-label="Toggle navigation">
@@ -2959,47 +2993,6 @@
     </section>
 
     <!-- ================= FRAME 3: 3D EXTRUDED ISOMETRIC GITHUB DONUT & BARS ================= -->
-    <section class="frame-github-section sticky-slide-frame" id="languages-scroll-section">
-        <div class="github-3d-grid">
-            <!-- Mobile Top Title -->
-            <h2 class="gh-mobile-top-title">Most Used Languages</h2>
-
-            <!-- Left: Horizontal Language Bars synced with GitHub API & 3D Donut -->
-            <div class="gh-bars-list" id="github-lang-bars"></div>
-
-            <!-- Right: Heading + 3D Extruded Isometric Donut Canvas (Hover/Click to Lift Slice) -->
-            <div class="gh-donut-col">
-                <h2 class="gh-section-title">Most Used Languages</h2>
-                <div class="gh-donut-stage">
-                    <canvas id="github3dCanvas" aria-label="Interactive 3D GitHub Languages Donut Chart"></canvas>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= FRAME 4: 4-COLUMN 3D LOOPING TECH STACK & DRAWER ================= -->
-    <section class="frame-tech-section sticky-slide-frame" id="skills-section">
-        <div class="tech-frame-grid">
-            <!-- Left: Visible Rounded Container with 4 Alternating Up/Down Infinite 3D Tech Columns -->
-            <div class="tech-loop-box">
-                <div class="tech-columns-wrap" id="techLoopColumnsWrap"></div>
-            </div>
-
-            <!-- Right: Copy & Explore Tech Stack Drawer Trigger -->
-            <div class="tech-copy-col">
-                <h2 class="tech-copy-title">Key Technologies &amp; Tools</h2>
-                <p class="tech-copy-desc">
-                    I work with leading tools and technologies that empower digital transformation, accelerate delivery,
-                    and drive measurable business results.
-                </p>
-                <button type="button" class="bw-pill-btn" data-bs-toggle="offcanvas" data-bs-target="#techStackDrawer">
-                    <span>Explore Tech Stack</span>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= FRAME 5: SCROLL-DRIVEN 3D LAPTOP / SMARTPHONE PROJECTS SHOWCASE ================= -->
     <section class="projects-3d-scroll-wrapper" id="projects-section">
         <div class="projects-3d-sticky-stage">
             <div class="projects-3d-grid">
@@ -3114,6 +3107,47 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FRAME 4: 4-COLUMN 3D LOOPING TECH STACK & DRAWER ================= -->
+    <section class="frame-tech-section sticky-slide-frame" id="skills-section">
+        <div class="tech-frame-grid">
+            <!-- Left: Visible Rounded Container with 4 Alternating Up/Down Infinite 3D Tech Columns -->
+            <div class="tech-loop-box">
+                <div class="tech-columns-wrap" id="techLoopColumnsWrap"></div>
+            </div>
+
+            <!-- Right: Copy & Explore Tech Stack Drawer Trigger -->
+            <div class="tech-copy-col">
+                <h2 class="tech-copy-title">Key Technologies &amp; Tools</h2>
+                <p class="tech-copy-desc">
+                    I work with leading tools and technologies that empower digital transformation, accelerate delivery,
+                    and drive measurable business results.
+                </p>
+                <button type="button" class="bw-pill-btn" data-bs-toggle="offcanvas" data-bs-target="#techStackDrawer">
+                    <span>Explore Tech Stack</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FRAME 5: SCROLL-DRIVEN 3D LAPTOP / SMARTPHONE PROJECTS SHOWCASE ================= -->
+    <section class="frame-github-section sticky-slide-frame" id="languages-scroll-section">
+        <div class="github-3d-grid">
+            <!-- Mobile Top Title -->
+            <h2 class="gh-mobile-top-title">Most Used Languages</h2>
+
+            <!-- Left: Horizontal Language Bars synced with GitHub API & 3D Donut -->
+            <div class="gh-bars-list" id="github-lang-bars"></div>
+
+            <!-- Right: Heading + 3D Extruded Isometric Donut Canvas (Hover/Click to Lift Slice) -->
+            <div class="gh-donut-col">
+                <h2 class="gh-section-title">Most Used Languages</h2>
+                <div class="gh-donut-stage">
+                    <canvas id="github3dCanvas" aria-label="Interactive 3D GitHub Languages Donut Chart"></canvas>
                 </div>
             </div>
         </div>
@@ -4839,6 +4873,50 @@
             sceneEl.addEventListener('mouseleave', () => {
                 baseEl.style.transform = 'rotateX(48deg) rotateZ(-38deg)';
             });
+        })();
+
+        // ================= NAVBAR FRAME-TOUCH WHITE LINE ANIMATION =================
+        (function initNavbarFrameLine() {
+            const lineEl = document.getElementById('navbarFrameLine');
+            const navEl = document.querySelector('nav.navbar');
+            const frames = Array.from(document.querySelectorAll('section[id]'));
+            if (!lineEl || !navEl || !frames.length) return;
+
+            let activeFrameId = frames[0].id;
+            let ticking = false;
+
+            const triggerLine = () => {
+                lineEl.classList.remove('is-animating');
+                void lineEl.offsetWidth;
+                lineEl.classList.add('is-animating');
+            };
+
+            const checkFrames = () => {
+                ticking = false;
+                const navBottom = navEl.getBoundingClientRect().bottom;
+                let currentId = frames[0].id;
+
+                for (const frame of frames) {
+                    const rect = frame.getBoundingClientRect();
+                    if (rect.top <= navBottom + 6 && rect.bottom > navBottom) {
+                        currentId = frame.id;
+                    }
+                }
+
+                if (currentId !== activeFrameId) {
+                    activeFrameId = currentId;
+                    if (window.scrollY > 20) {
+                        triggerLine();
+                    }
+                }
+            };
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(checkFrames);
+                    ticking = true;
+                }
+            }, { passive: true });
         })();
     </script>
 </body>
