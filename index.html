@@ -2456,66 +2456,104 @@
                 margin-right: 0;
             }
 
-            /* Frame 1 Mobile: Vertical Rotated "Ravindu Buddhika" on Left + Portrait on Right */
+            /* Frame 1 Mobile: Centered Portrait on Top + Stacked "Ravindu Buddhika" & Actions Below */
             .hero-section {
-                display: block;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
                 height: 100vh;
                 height: 100svh;
             }
 
             .hero-grid {
-                display: block;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
                 max-width: 100%;
-                padding: 0;
+                width: 100%;
+                padding: 72px 20px 68px;
                 height: 100%;
+                gap: 18px;
             }
 
             .hero-image-col {
-                position: absolute;
-                inset: 0;
-                display: block;
+                order: 1;
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+            }
+
+            .hero-text-col {
+                order: 2;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                width: 100%;
             }
 
             .hero-bg-img {
-                position: absolute;
-                right: 0;
-                top: 0;
-                height: 100%;
-                width: 100%;
-                max-width: none;
-                max-height: none;
-                border-radius: 0;
+                position: relative;
+                width: 340px;
+                max-width: 88vw;
+                height: auto;
+                aspect-ratio: 3 / 4;
+                border-radius: 16px;
                 object-fit: cover;
-                object-position: 62% center;
-                -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 26%, black 58%, black 100%),
-                    linear-gradient(to top, transparent 0%, black 18%, black 88%, transparent 100%);
+                object-position: 68% top;
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 82%, transparent 100%),
+                    linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
                 -webkit-mask-composite: source-in;
-                mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 26%, black 58%, black 100%),
-                    linear-gradient(to top, transparent 0%, black 18%, black 88%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 82%, transparent 100%),
+                    linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
                 mask-composite: intersect;
                 opacity: 0;
-                animation: mobileImgFadeZoomIn 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+                animation: mobileImgFadeZoomIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
             }
 
             @keyframes mobileImgFadeZoomIn {
                 from {
                     opacity: 0;
-                    transform: scale(0.9);
+                    transform: scale(1.04) translateX(-18px);
                 }
 
                 to {
                     opacity: 1;
-                    transform: scale(1);
+                    transform: scale(1.12) translateX(-18px);
                 }
             }
 
-            .hero-name-horizontal,
+            .hero-name-horizontal {
+                display: block !important;
+                font-size: clamp(3.3rem, 14vw, 4.1rem);
+                line-height: 1.08;
+                text-align: center;
+                margin: 0;
+            }
+
+            .hero-name-horizontal .last-name {
+                display: block;
+            }
+
             .hero-desktop-actions {
-                display: none !important;
+                display: flex !important;
+                justify-content: center;
+                align-items: center;
+                gap: 12px;
+                margin-top: 16px !important;
+            }
+
+            .hero-desktop-actions .hero-btn {
+                padding: 0.6rem 1.35rem !important;
+                font-size: 0.96rem;
             }
 
             .hero-name-vertical {
-                display: block !important;
+                display: none !important;
                 position: absolute;
                 top: 51%;
                 transform: translateY(-50%) rotate(-90deg);
