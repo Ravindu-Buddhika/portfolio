@@ -971,7 +971,7 @@
         .projects-3d-scroll-wrapper {
             position: relative;
             width: 100%;
-            height: 480vh;
+            height: 260vh;
             background: #000000;
         }
 
@@ -996,6 +996,68 @@
             grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
             gap: 44px;
             align-items: center;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .projects-3d-grid.is-shifted-left {
+            transform: translateX(-33vw);
+        }
+
+        .proj-see-all-panel {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 33vw;
+            height: 100%;
+            background: #141414;
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateX(100%);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 20;
+            text-decoration: none;
+        }
+
+        .proj-see-all-panel.is-visible {
+            transform: translateX(0);
+        }
+
+        .proj-see-all-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .proj-see-all-panel:hover .proj-see-all-circle {
+            transform: scale(1.08);
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        @media (max-width: 768px) {
+            .projects-3d-grid.is-shifted-left {
+                transform: translateX(-42vw);
+            }
+            .proj-see-all-panel {
+                width: 42vw;
+            }
+            .proj-see-all-circle {
+                width: 92px;
+                height: 92px;
+                font-size: 0.82rem;
+            }
         }
 
         .proj-3d-info {
@@ -3033,7 +3095,13 @@
     <!-- ================= FRAME 3: 3D EXTRUDED ISOMETRIC GITHUB DONUT & BARS ================= -->
     <section class="projects-3d-scroll-wrapper" id="projects-section">
         <div class="projects-3d-sticky-stage">
-            <div class="projects-3d-grid">
+            <a href="projects.html" class="proj-see-all-panel" id="projSeeAllPanel" aria-label="See all projects">
+                <div class="proj-see-all-circle">
+                    <i class="bi bi-play-fill fs-2"></i>
+                    <span>See more</span>
+                </div>
+            </a>
+            <div class="projects-3d-grid" id="projects3dGrid">
                 <!-- Mobile Top Heading (Shown above 3D Laptop on Mobile) -->
                 <span class="proj-mobile-top-label">Featured Projects</span>
 
@@ -4481,7 +4549,9 @@
 
             if (!wrapper || !rig) return;
 
-            loadedProjects = fallbackProjectsData;
+            loadedProjects = fallbackProjectsData.slice(0, 3);
+            const gridEl = document.getElementById('projects3dGrid');
+            const seeAllPanel = document.getElementById('projSeeAllPanel');
 
             if (navDotsContainer) {
                 navDotsContainer.innerHTML = loadedProjects.map((_, i) => `
@@ -4671,7 +4741,13 @@
                 const rect = wrapper.getBoundingClientRect();
                 const maxScroll = Math.max(1, wrapper.offsetHeight - window.innerHeight);
                 const ratio = Math.max(0, Math.min(1, -rect.top / maxScroll));
-                targetProgress = ratio * (loadedProjects.length - 1);
+                const projectPhaseRatio = Math.min(1, ratio / 0.78);
+                targetProgress = projectPhaseRatio * (loadedProjects.length - 1);
+                if (gridEl && seeAllPanel) {
+                    const showSeeMore = ratio >= 0.86;
+                    gridEl.classList.toggle('is-shifted-left', showSeeMore);
+                    seeAllPanel.classList.toggle('is-visible', showSeeMore);
+                }
             }
 
             window.addEventListener('scroll', syncProjectsScroll, { passive: true });
