@@ -175,16 +175,270 @@
             border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
+        #insights-section {
+            position: relative;
+            z-index: 7;
+            height: 260vh;
+            background-color: #000000;
+            box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.96);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .insights-sticky-stage {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 80px 0 36px;
+        }
+
+        .insights-track-viewport {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .insights-track {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 0 84px;
+            width: max-content;
+            will-change: transform;
+            transition: transform 0.08s linear;
+        }
+
+        .insights-header-col {
+            flex: 0 0 460px;
+            padding-left: 32px;
+        }
+
+        .insights-track .insight-card,
+        .insights-track .insight-linkedin-card {
+            flex: 0 0 440px;
+            width: 440px;
+            height: 550px;
+            border-radius: 24px;
+            scroll-snap-align: start;
+        }
+
+        .insight-card {
+            cursor: pointer;
+        }
+
+        .insight-linkedin-card {
+            border: 1.5px dashed rgba(255, 255, 255, 0.24);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #ffffff;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease;
+        }
+
+        .insight-linkedin-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        @media (max-width: 992px) {
+            .insights-track {
+                padding: 0 24px;
+                gap: 20px;
+            }
+            .insights-header-col {
+                flex: 0 0 calc(100vw - 88px);
+                width: calc(100vw - 88px);
+                padding-left: 0;
+                text-align: right !important;
+            }
+            .insights-track .insight-card,
+            .insights-track .insight-linkedin-card {
+                flex: 0 0 calc(100vw - 64px);
+                width: calc(100vw - 64px);
+                height: 470px;
+            }
+        }
+
+        .insights-eyebrow {
+            font-family: 'Audiowide', cursive;
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.55);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .insights-title {
+            font-family: 'Audiowide', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.75rem);
+            color: #ffffff;
+            margin-bottom: 36px;
+        }
+
+        .insight-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease;
+        }
+
+        .insight-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .insight-thumb-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #0a0a0c;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .insight-cat-pill {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 2;
+            font-family: 'Audiowide', cursive;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .insight-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            font-size: 0.76rem;
+            color: rgba(255, 255, 255, 0.45);
+            margin-bottom: 10px;
+        }
+
+        .insight-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .insight-stats {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .insight-read-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .insight-read-btn:hover {
+            opacity: 0.75;
+            transform: translateX(2px);
+        }
+
+        .insight-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .insight-card:hover .insight-thumb {
+            transform: scale(1.04);
+        }
+
+        .insight-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .insight-card-title {
+            font-family: 'Audiowide', cursive;
+            font-size: 1.08rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+
+        .insight-excerpt {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.88rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .insight-drawer {
+            background: rgba(10, 10, 14, 0.9) !important;
+            backdrop-filter: blur(22px) !important;
+            -webkit-backdrop-filter: blur(22px) !important;
+            border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
+            color: #ffffff !important;
+            width: min(540px, 100vw) !important;
+        }
+
+        @media (max-width: 768px) {
+            .insight-drawer {
+                width: 100% !important;
+                height: 85vh !important;
+                border-left: none !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+                border-radius: 24px 24px 0 0;
+            }
+        }
+
         #contact-section {
             position: relative !important;
-            z-index: 7;
+            z-index: 8;
             background-color: #000000;
             min-height: 100vh;
         }
 
         footer.sticky-footer-layer {
             position: relative;
-            z-index: 8;
+            z-index: 9;
             background-color: #ffffff;
             color: #000000;
             font-family: 'Audiowide', cursive;
@@ -3454,6 +3708,29 @@
     </section>
 
     <!-- ================= FRAME 7: 3D MECHANICAL KEYCAPS MACROPAD CONNECT SECTION ================= -->
+    <!-- ================= FRAME 7: FEATURED INSIGHTS ================= -->
+    <section id="insights-section">
+        <div class="insights-sticky-stage">
+            <div class="insights-track-viewport">
+                <div class="insights-track" id="featuredInsightsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insight Details Drawer -->
+    <div class="offcanvas offcanvas-end insight-drawer" tabindex="-1" id="insightDetailDrawer" aria-labelledby="insightDrawerTitle">
+        <div class="offcanvas-header" style="border-bottom: 1px solid rgba(255,255,255,0.1); padding: 20px 24px;">
+            <h5 class="offcanvas-title" id="insightDrawerTitle" style="font-family: 'Audiowide', cursive; font-size: 1.05rem;"></h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-4">
+            <img id="insightDrawerImg" src="" alt="" class="w-100 rounded-3 mb-4" style="max-height: 280px; object-fit: cover; border: 1px solid rgba(255,255,255,0.1);">
+            <div id="insightDrawerContent" class="text-white-50 mb-4" style="white-space: pre-line; line-height: 1.75; font-size: 0.94rem;"></div>
+            <div id="insightDrawerTags" class="d-flex flex-wrap gap-2"></div>
+        </div>
+    </div>
+
+    <!-- ================= FRAME 8: CONNECT ================= -->
     <section class="frame-connect-section sticky-slide-frame" id="contact-section">
         <div class="connect-keycap-grid">
             <!-- Left: Isometric 2x2 3D Mechanical Macropad (LinkedIn, Instagram, GitHub, Gmail) -->
@@ -4414,6 +4691,24 @@
                             </div>
                         </div>
                     `;
+
+                    // Scroll-driven horizontal track (opposite side of Beyond Code)
+                    const wrapper = document.getElementById('insights-section');
+                    const viewport = grid.parentElement;
+                    if (wrapper && viewport) {
+                        const updateInsightsScroll = () => {
+                            const rect = wrapper.getBoundingClientRect();
+                            const maxScroll = wrapper.offsetHeight - window.innerHeight;
+                            if (maxScroll <= 0) return;
+                            const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
+                            const ratio = scrolled / maxScroll;
+                            const maxTranslate = Math.max(0, grid.scrollWidth - viewport.clientWidth);
+                            grid.style.transform = `translateX(${-ratio * maxTranslate}px)`;
+                        };
+                        window.addEventListener('scroll', updateInsightsScroll, { passive: true });
+                        window.addEventListener('resize', updateInsightsScroll, { passive: true });
+                        updateInsightsScroll();
+                    }
                 }).join('');
             }
         })();
@@ -5126,6 +5421,116 @@
                 }
             }, { passive: true });
         })();
+
+        // ================= FEATURED INSIGHTS LOADER =================
+        (function initFeaturedInsights() {
+            const grid = document.getElementById('featuredInsightsGrid');
+            if (!grid) return;
+
+            fetch('posts.json')
+                .then(res => res.json())
+                .then(posts => {
+                    window._featuredPosts = posts;
+                    const linkedinCardHtml = `
+                        <a href="https://linkedin.com/in/ravindu-buddika-48a761369" target="_blank" rel="noopener" class="insight-linkedin-card">
+                            <div>
+                                <div class="d-flex align-items-center justify-content-between mb-4">
+                                    <span style="font-family: 'Audiowide', cursive; font-size: 0.65rem; letter-spacing: 1px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);">LINKEDIN ACTIVITY</span>
+                                    <span style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); display: inline-flex; align-items: center; justify-content: center;"><i class="bi bi-arrow-up-right"></i></span>
+                                </div>
+                                <h3 style="font-family: 'Audiowide', cursive; font-size: 1.55rem; line-height: 1.25; margin-bottom: 12px;">Show more on<br>LinkedIn</h3>
+                                <p class="text-white-50 mb-0" style="font-size: 0.88rem; line-height: 1.6;">Redirects straight to my LinkedIn activity feed for all articles &amp; dev logs.</p>
+                            </div>
+                            <div class="pt-3 mt-4 d-flex align-items-center justify-content-between" style="border-top: 1px solid rgba(255,255,255,0.16); font-family: 'Audiowide', cursive; font-size: 0.75rem; letter-spacing: 1px;">
+                                <span>OPEN LINKEDIN PROFILE</span>
+                                <i class="bi bi-arrow-up-right"></i>
+                            </div>
+                        </a>
+                    `;
+
+                    const cardsHtml = [...posts].reverse().map((post, revIdx) => {
+                        const origIdx = posts.length - 1 - revIdx;
+                        return `
+                        <article class="insight-card" onclick="openInsightDrawer(${origIdx})">
+                            <div class="insight-thumb-wrap">
+                                <span class="insight-cat-pill">${post.category || 'INSIGHT'}</span>
+                                <img src="${post.image}" alt="${post.title}" class="insight-thumb" loading="lazy">
+                            </div>
+                            <div class="insight-body">
+                                <div class="insight-meta-row">
+                                    <span>${post.readTime || ''}</span>
+                                </div>
+                                <h3 class="insight-card-title">${post.title}</h3>
+                                <p class="insight-excerpt">${post.content}</p>
+                                <div class="insight-footer">
+                                    <div class="insight-stats">
+                                        <span><i class="bi bi-hand-thumbs-up me-1"></i>${post.likes ?? 0}</span>
+                                        <span><i class="bi bi-chat me-1"></i>${post.comments ?? 0}</span>
+                                    </div>
+                                    <button type="button" class="insight-read-btn" onclick="openInsightDrawer(${origIdx})">
+                                        Read <i class="bi bi-arrow-up-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                    }).join('');
+
+                    const headerHtml = `
+                        <div class="insights-header-col text-end">
+                            <span class="insights-eyebrow">Thoughts &amp; Articles</span>
+                            <h2 class="insights-title mb-3">Featured Insights</h2>
+                            <p class="text-white-50 mb-4" style="font-size: 0.95rem; line-height: 1.7;">
+                                Reflections from my software engineering journey, industry meetups, and building real-world systems.
+                            </p>
+                            <span class="small text-white-50" style="font-family: 'Audiowide', cursive; letter-spacing: 1.5px; font-size: 0.72rem;">
+                                <i class="bi bi-arrow-left me-1"></i> SCROLL TO EXPLORE
+                            </span>
+                        </div>
+                    `;
+
+                    grid.innerHTML = linkedinCardHtml + cardsHtml + headerHtml;
+
+                    // Scroll-driven horizontal track: starts on right (header + post 1), scrolls left-to-right to LinkedIn card on left
+                    const wrapper = document.getElementById('insights-section');
+                    const viewport = grid.parentElement;
+                    if (wrapper && viewport) {
+                        const updateInsightsScroll = () => {
+                            const rect = wrapper.getBoundingClientRect();
+                            const maxScroll = wrapper.offsetHeight - window.innerHeight;
+                            if (maxScroll <= 0) return;
+                            const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
+                            const ratio = scrolled / maxScroll;
+                            const maxTranslate = Math.max(0, grid.scrollWidth - viewport.clientWidth);
+                            grid.style.transform = `translateX(${-(1 - ratio) * maxTranslate}px)`;
+                        };
+                        window.addEventListener('scroll', updateInsightsScroll, { passive: true });
+                        window.addEventListener('resize', updateInsightsScroll, { passive: true });
+                        updateInsightsScroll();
+                    }
+                })
+                .catch(() => { });
+        })();
+
+        function openInsightDrawer(idx) {
+            const post = (window._featuredPosts || [])[idx];
+            if (!post) return;
+            const drawerEl = document.getElementById('insightDetailDrawer');
+            const isMobile = window.innerWidth <= 768;
+            drawerEl.classList.toggle('offcanvas-bottom', isMobile);
+            drawerEl.classList.toggle('offcanvas-end', !isMobile);
+
+            document.getElementById('insightDrawerTitle').textContent = post.title;
+            const imgEl = document.getElementById('insightDrawerImg');
+            imgEl.src = post.image;
+            imgEl.alt = post.title;
+            document.getElementById('insightDrawerContent').textContent = post.content;
+            document.getElementById('insightDrawerTags').innerHTML = (post.hashtags || []).map(tag =>
+                `<span style="font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.85);">${tag}</span>`
+            ).join('');
+
+            bootstrap.Offcanvas.getOrCreateInstance(drawerEl).show();
+        }
     </script>
 </body>
 
