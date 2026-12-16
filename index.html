@@ -168,16 +168,141 @@
             border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
+        #endorsements-section.sticky-slide-frame {
+            z-index: 6;
+            padding: 96px 28px 72px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .endorsements-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr);
+            gap: 44px;
+            align-items: center;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .endorsements-grid > div {
+            min-width: 0;
+        }
+
+        .endorsements-info-col {
+            text-align: left;
+        }
+
+        @media (max-width: 992px) {
+            .endorsements-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .endorsements-grid > div {
+            min-width: 0;
+        }
+
+        .endorsements-info-col {
+                text-align: left;
+            }
+        }
+
+        .endorsements-marquee-wrap {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+        }
+
+        .endorsements-marquee-track {
+            display: flex;
+            gap: 24px;
+            width: max-content;
+            animation: endorsementsLoop 32s linear infinite;
+        }
+
+        .endorsements-marquee-wrap:hover .endorsements-marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes endorsementsLoop {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .endorsement-card {
+            flex: 0 0 420px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .endorsement-card:hover {
+            border-color: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .endorsement-quote {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.94rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .endorsement-author {
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .endorsement-dp {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            flex-shrink: 0;
+        }
+
+        .endorsement-name {
+            font-family: 'Audiowide', cursive;
+            font-size: 0.95rem;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .endorsement-card {
+                flex: 0 0 310px;
+                padding: 22px;
+            }
+        }
+
         #beyond-code-section {
             position: relative;
-            z-index: 6;
+            z-index: 7;
             box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.96);
             border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         #insights-section {
             position: relative;
-            z-index: 7;
+            z-index: 8;
             height: 260vh;
             background-color: #000000;
             box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.96);
@@ -431,14 +556,14 @@
 
         #contact-section {
             position: relative !important;
-            z-index: 8;
+            z-index: 9;
             background-color: #000000;
             min-height: 100vh;
         }
 
         footer.sticky-footer-layer {
             position: relative;
-            z-index: 9;
+            z-index: 10;
             background-color: #ffffff;
             color: #000000;
             font-family: 'Audiowide', cursive;
@@ -3584,6 +3709,28 @@
     </section>
 
     <!-- ================= FRAME 6: BEYOND CODE: SCROLL-DRIVEN HORIZONTAL PARALLAX GALLERY (B&W THEME) ================= -->
+    <!-- ================= ENDORSEMENTS SECTION ================= -->
+    <section class="sticky-slide-frame" id="endorsements-section">
+        <div class="endorsements-grid">
+            <div>
+                <div class="endorsements-marquee-wrap">
+                    <div class="endorsements-marquee-track" id="endorsementsTrack"></div>
+                </div>
+                <p class="text-center text-white-50 small mt-4 mb-0" style="opacity: 0.55; font-size: 0.78rem;">
+                    Hover over any card to pause stream
+                </p>
+            </div>
+
+            <div class="endorsements-info-col">
+                <span class="insights-eyebrow">Recommendations</span>
+                <h2 class="insights-title mb-3">Endorsements</h2>
+                <p class="text-white-50 mb-0" style="font-size: 0.96rem; line-height: 1.7;">
+                    Kind words and feedback from teammates and engineers I've had the privilege to collaborate with across real-world projects.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <section class="beyond-scroll-wrapper" id="beyond-code-section">
         <div class="beyond-sticky-stage">
             <div class="beyond-horizontal-strip" id="beyondHorizontalStrip">
@@ -5422,6 +5569,34 @@
             }, { passive: true });
         })();
 
+        // ================= ENDORSEMENTS MARQUEE LOADER =================
+        (function initEndorsements() {
+            const track = document.getElementById('endorsementsTrack');
+            if (!track) return;
+
+            fetch('recommendations.json')
+                .then(res => res.json())
+                .then(items => {
+                    if (!Array.isArray(items) || !items.length) return;
+                    const makeCards = (list) => list.map(item => `
+                        <div class="endorsement-card">
+                            <p class="endorsement-quote">"${item.body}"</p>
+                            <a href="${item.link}" target="_blank" rel="noopener" class="endorsement-author">
+                                <img src="${item.dp}" alt="${item.name}" class="endorsement-dp" loading="lazy">
+                                <div>
+                                    <div class="endorsement-name">${item.name}</div>
+                                    <div class="small text-white-50" style="font-size: 0.75rem;">View on LinkedIn <i class="bi bi-arrow-up-right"></i></div>
+                                </div>
+                            </a>
+                        </div>
+                    `).join('');
+                    // Duplicate twice for seamless infinite loop
+                    const baseHtml = makeCards(items) + makeCards(items);
+                    track.innerHTML = baseHtml + baseHtml;
+                })
+                .catch(() => { });
+        })();
+
         // ================= FEATURED INSIGHTS LOADER =================
         (function initFeaturedInsights() {
             const grid = document.getElementById('featuredInsightsGrid');
@@ -5441,7 +5616,10 @@
                                 <h3 style="font-family: 'Audiowide', cursive; font-size: 1.55rem; line-height: 1.25; margin-bottom: 12px;">Show more on<br>LinkedIn</h3>
                                 <p class="text-white-50 mb-0" style="font-size: 0.88rem; line-height: 1.6;">Redirects straight to my LinkedIn activity feed for all articles &amp; dev logs.</p>
                             </div>
-                            <div class="pt-3 mt-4 d-flex align-items-center justify-content-between" style="border-top: 1px solid rgba(255,255,255,0.16); font-family: 'Audiowide', cursive; font-size: 0.75rem; letter-spacing: 1px;">
+                            <div class="my-auto d-flex justify-content-center py-3">
+                                <i class="bi bi-linkedin" style="font-size: 4.5rem; color: #ffffff;"></i>
+                            </div>
+                            <div class="pt-3 d-flex align-items-center justify-content-between" style="border-top: 1px solid rgba(255,255,255,0.16); font-family: 'Audiowide', cursive; font-size: 0.75rem; letter-spacing: 1px;">
                                 <span>OPEN LINKEDIN PROFILE</span>
                                 <i class="bi bi-arrow-up-right"></i>
                             </div>
