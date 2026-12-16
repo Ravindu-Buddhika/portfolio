@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "category": "INTERNSHIP JOURNEY",
+    "date": "Recently",
+    "readTime": "3 min read",
+    "likes": 148,
+    "comments": 24,
+    "title": "Wrapping Up My Internship Journey at SYIGEN",
+    "content": "I just wrapped up my internship journey as a Trainee Software Engineer at SYIGEN!\n\nLooking back, I am genuinely grateful to have made major contributions to both an original flagship software product and a client project during my time here.\n\nWhat made this experience truly special is that I wasn't just stuck writing code. I had the opportunity to actively contribute to project planning, product design, system architecture, code reviews, AI integrations, and even marketing strategies.\n\nTalking about the tech stack—it was intense in the best way possible. Although my primary language is Java, I stepped out of my comfort zone to work across PHP, Laravel, Supabase, Next.js, Rust, Tauri, Python, Django, and Flutter. That experience taught me a massive lesson: in this era, the specific language or framework isn't what defines you—what truly matters is solid planning and knowing what to use and when to use it.\n\nAnd of course, none of this would have been the same without the team. I’m so grateful to have worked alongside such an amazing group of people. Watching ideas come together collectively and learning from everyone every single day made this journey unforgettable.\n\nThank you, SYIGEN, for the trust, guidance, and memories!",
+    "hashtags": [
+      "#SoftwareEngineering",
+      "#Internship",
+      "#FullStackDevelopment",
+      "#TechJourney",
+      "#LearningInPublic",
+      "#SriLankaTech",
+      "#SYIGEN",
+      "#SystemArchitecture",
+      "#InternshipExperience"
+    ],
+    "image": "img/Gemini_Generated_Image_ekxr7jekxr7jekxr.jpeg"
+  },
+  {
+    "id": 2,
+    "category": "TECH MEETUP",
+    "date": "1 month ago",
+    "readTime": "4 min read",
+    "likes": 215,
+    "comments": 31,
+    "title": "Is Attending Developer Meetups Really Worth Your Time?",
+    "content": "Is attending developer meetups really worth your time?\n\nAs a developer, I used to wonder: “Do we really need to step out and attend physical tech events, or is everything we need already available online?”\n\nWorking through busy internship deadlines and daily development tasks made me question if taking time out for a meetup actually adds real value. But recently, I attended my very first industry-level, hands-on tech meetup—Build with AI 2026 Sri Lanka, hosted at Hatch Works, Colombo. Even though work delays pushed this post a bit, the experience completely changed my perspective!\n\nWhile chatting with fellow devs at the event, I kept hearing the same old doubt: “Can't we just learn all this through YouTube tutorials and online docs?”\n\nListening directly to engineering leads who are actively building advanced systems in the AI space gave me the answer. During the session, Isuru Alagiyawanna spoke about Loop Engineering for Reliable AI Agents, Suresh Peiris walked through Building Optimized Voice Agents with Gemini Live & LiveKit, Keshan Sodimana dived into Quantizing LLMs on TPU with JAX, Isala Piyarisi explored Kubernetes Controllers as AI Agent Models, and Roy Ian shared insights on Real-Time AI Agents for System Monitoring & Operations. Hearing them break down these complex systems gave me a completely new perspective.\n\nSo, is attending meetups really worth it? Here is what that experience taught me:\n\nBreak Out of the Online Bubble\nOnline tutorials and courses are great for teaching syntax and basic concepts. But physical meetups show you how real-world engineering teams structure, optimize, and deploy heavy systems in actual production environments.\n\nFirsthand Tech Trends (Beyond the Screen)\nReading articles about tech trends is one thing, but seeing live architecture setups—from Quantizing LLMs on TPUs to building Real-Time Monitoring Agents—gives you a crystal-clear picture of where the industry is actually moving right now.\n\nThe Power of Community and Mentorship\nConnecting directly with speakers, senior engineers, and fellow developers opens up conversations, career insights, and perspectives you simply cannot get while sitting alone behind a screen.\n\nA Quick Final Note:\nI'm NOT saying online learning isn't important—both have their place. My takeaway is simply: don't stay trapped in your comfort zone. Step out, engage with the community, and let real-world engineering experiences accelerate your growth.\n\nIf you’re on the fence about attending tech meetups—just do it.\n\nHuge shoutout to GDG Sri Lanka, GDG Cloud Sri Lanka, Women Techmakers, Buildr Labs, and Hatch for hosting such an insightful event!\n\n👊 Happy coding!",
+    "hashtags": [
+      "#BuildWithAI",
+      "#GoogleAI",
+      "#GDGSriLanka",
+      "#SoftwareEngineering",
+      "#AICommunity",
+      "#DeveloperJourney",
+      "#TechEvents",
+      "#ContinuousLearning"
+    ],
+    "image": "img/1790453028136.jpg"
+  },
+  {
+    "id": 3,
+    "category": "AI & FUNDAMENTALS",
+    "date": "3 months ago",
+    "readTime": "4 min read",
+    "likes": 192,
+    "comments": 19,
+    "title": "And Why Bother With Fundamentals in the AI Era?",
+    "content": "And why bother with fundamentals in the AI era?\n\nIt’s been almost 3 months since my last update here! Internship life got super busy, but going through my first month gave me some key insights I really wanted to share.\n\nBack when I only worked with Spring Boot and React, I always wondered \"There are so many frameworks out there... how many do I actually need to learn?\"\n\nRecently, while chatting with juniors and undergrads, I kept hearing another common question \"If AI can write code now, why care about learning fundamentals?\"\n\nDuring my first month as an intern, I had to jump across Next.js, Supabase, Laravel, Django, and Tauri in a very short span. Here is what that experience taught me:\n\nQ1: How many frameworks do we need to learn?\nAt first, learning a new framework felt intimidating. But once I jumped in, I realized in this AI era, frameworks are just tools.\n\nIf your core fundamentals, system design, logic, and concepts are solid, most frameworks share the exact same underlying principles. Only syntax and internal implementations differ. If your basics are strong, picking up an unfamiliar tool takes days, not months.\n\nHere is how I managed 1-week projects across new stacks:\nDay 1: Basics & Syntax — Absorbing core lifecycle and fundamental concepts.\nDays 2–3: Blueprinting & Design — Mapping project scope, database design, and logic flow before writing code.\nDays 4–5: Execution — Developing the actual features.\n\nOut of 5 days, 3 are spent planning and understanding the system. Diving straight into code isn't the real work—AI can write code, but design and logic are what teams expect from an engineer in this era.\n\nQ2: Why do fundamentals matter if AI can code?\nThinking AI replaces fundamentals is a big mistake.\n\nPicture a high speed racehorse. Riding it is great, but if you don't know how to ride, it will just gallop wherever it wants. You must know where you're going, which path to take, and how to direct the horse.\n\nAI is the same. It doesn't magically know your system architecture. You have to guide it: Where are we going? How should this work? Why this design? If AI makes a wrong turn, only an engineer with strong fundamentals can spot the flaw and correct the course.\n\nA Quick Final Note:\nI’m NOT saying you become a framework expert in a week—true mastery takes time and real-world exposure. My takeaway is simply: don't be afraid of unfamiliar stacks. Master your core logic, learn to steer AI tools, and adapt fast.\n\nHappy coding 👊",
+    "hashtags": [
+      "#SoftwareEngineering",
+      "#InternshipJourney",
+      "#WebDevelopment",
+      "#AIinEngineering",
+      "#LearningInPublic",
+      "#DeveloperMindset",
+      "#SystemDesign"
+    ],
+    "image": "img/Gemini_Generated_Image_6wp6zb6wp6zb6wp6 (1).jpg"
+  }
+]
