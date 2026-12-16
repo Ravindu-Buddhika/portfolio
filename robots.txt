@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /transfer-info.html
+Disallow: /transfer-info
 
-Sitemap: https://ravindu-buddhika.github.io/portfolio/sitemap.xml
+Sitemap: https://ravindubuddhika.me/sitemap.xml
