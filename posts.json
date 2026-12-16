@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "id": 1,
     "category": "INTERNSHIP JOURNEY",
@@ -19,7 +19,7 @@
       "#SystemArchitecture",
       "#InternshipExperience"
     ],
-    "image": "img/Gemini_Generated_Image_ekxr7jekxr7jekxr.jpeg"
+    "image": "img/Gemini_Generated_Image_ekxr7jekxr7jekxr.webp"
   },
   {
     "id": 2,
@@ -40,7 +40,7 @@
       "#TechEvents",
       "#ContinuousLearning"
     ],
-    "image": "img/1790453028136.jpg"
+    "image": "img/1790453028136.webp"
   },
   {
     "id": 3,
@@ -60,6 +60,6 @@
       "#DeveloperMindset",
       "#SystemDesign"
     ],
-    "image": "img/Gemini_Generated_Image_6wp6zb6wp6zb6wp6 (1).jpg"
+    "image": "img/Gemini_Generated_Image_6wp6zb6wp6zb6wp6 (1).webp"
   }
 ]

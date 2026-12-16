@@ -1,4 +1,4 @@
-[
+﻿[
 {
 "title": "DriveME",
 "category": "Solo Full-Stack Web Application",
@@ -8,9 +8,9 @@
 "isPublic": true,
 "url": "https://github.com/Ravindu-Buddhika/DriveME",
 "images": [
-"img/Driveme.png",
-"img/Screenshot (549).png",
-"img/Screenshot (509).png"
+"img/Driveme.webp",
+"img/Screenshot (549).webp",
+"img/Screenshot (509).webp"
 ],
 "sections": [
 {
@@ -39,9 +39,9 @@
 "isPublic": false,
 "url": "#",
 "images": [
-"img/SECUREAI.png",
-"img/secureai-chat.jpeg",
-"img/secureai-pdf.jpeg"
+"img/SECUREAI.webp",
+"img/secureai-chat.webp",
+"img/secureai-pdf.webp"
 ],
 "sections": [
 {
@@ -70,9 +70,9 @@
 "isPublic": false,
 "url": "#",
 "images": [
-"img/CLOTHIFY.png",
-"img/CLOTHIFY_orderPage.png",
-"img/CLOTHIFY_products.png"
+"img/CLOTHIFY.webp",
+"img/CLOTHIFY_orderPage.webp",
+"img/CLOTHIFY_products.webp"
 ],
 "sections": [
 {
@@ -96,9 +96,9 @@
 "isPublic": false,
 "url": "#",
 "images": [
-"img/POSIFY.png",
-"img/posify order.png",
-"img/posify ai.png"
+"img/POSIFY.webp",
+"img/posify order.webp",
+"img/posify ai.webp"
 ],
 "sections": [
 {
@@ -127,9 +127,9 @@
 "isPublic": false,
 "url": "#",
 "images": [
-"img/Blognext.png",
-"img/blog next home.png",
-"img/blog next pro.png"
+"img/Blognext.webp",
+"img/blog next home.webp",
+"img/blog next pro.webp"
 ],
 "sections": [
 {
@@ -158,14 +158,14 @@
 "isPublic": false,
 "url": "#",
 "images": [
-"img/sandakada.png",
-"img/sandakada home.png",
-"img/sandakada delivery.png"
+"img/sandakada.webp",
+"img/sandakada home.webp",
+"img/sandakada delivery.webp"
 ],
 "deviceImages": [
-"img/Sandakada mobile (1).png",
-"img/sandakada mobile (2).png",
-"img/sandakada mobile (3).png"
+"img/Sandakada mobile (1).webp",
+"img/sandakada mobile (2).webp",
+"img/sandakada mobile (3).webp"
 ],
 "sections": [
 {
