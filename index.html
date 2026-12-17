@@ -3244,6 +3244,15 @@
                 height: 235px;
             }
 
+            /* Beyond Code Mobile: Simplify heavy shadows/filters for smooth 60fps scrolling */
+            .beyond-parallax-card {
+                box-shadow: none !important;
+            }
+            .beyond-card-badge {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+
             /* Frame 4 Mobile */
             .frame-tech-section {
                 padding: 68px 18px 40px;
@@ -5641,21 +5650,34 @@
 
             let activeFrameId = frames[0].id;
             let ticking = false;
+            let cachedNavHeight = 72;
+            let cachedFrames = [];
+
+            const cacheNavAndFrames = () => {
+                cachedNavHeight = navEl.offsetHeight || 72;
+                cachedFrames = frames.map(f => ({
+                    id: f.id,
+                    top: f.offsetTop,
+                    bottom: f.offsetTop + f.offsetHeight
+                }));
+            };
+            cacheNavAndFrames();
+            window.addEventListener('resize', cacheNavAndFrames, { passive: true });
 
             const triggerLine = () => {
                 lineEl.classList.remove('is-animating');
-                void lineEl.offsetWidth;
-                lineEl.classList.add('is-animating');
+                requestAnimationFrame(() => {
+                    lineEl.classList.add('is-animating');
+                });
             };
 
             const checkFrames = () => {
                 ticking = false;
-                const navBottom = navEl.getBoundingClientRect().bottom;
-                let currentId = frames[0].id;
+                const probeY = window.scrollY + cachedNavHeight;
+                let currentId = cachedFrames[0]?.id || frames[0].id;
 
-                for (const frame of frames) {
-                    const rect = frame.getBoundingClientRect();
-                    if (rect.top <= navBottom + 6 && rect.bottom > navBottom) {
+                for (const frame of cachedFrames) {
+                    if (frame.top <= probeY + 6 && frame.bottom > probeY) {
                         currentId = frame.id;
                     }
                 }
