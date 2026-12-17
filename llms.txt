@@ -1,0 +1,32 @@
+# Ravindu Buddhika
+
+> Full-Stack Software Engineer based in Sri Lanka, building scalable web, mobile, and AI-powered applications.
+
+## Profile
+- **Name:** Ravindu Buddhika
+- **Role:** Full-Stack Software Engineer
+- **Location:** Sri Lanka
+- **Experience:** Trainee Software Engineer (Intern) at SYIGEN
+- **Education:** Bachelor of Information Technology (BIT) at UCSC (University of Colombo School of Computing) & iCET (Institute of Computer Engineering Technology)
+- **Website:** https://ravindubuddhika.me/
+
+## Tech Stack
+- **Backend & Core:** Java, Spring Boot, PHP, Laravel, Python, Django, Rust, Tauri
+- **Frontend & Mobile:** React, Next.js, JavaScript, TypeScript, Flutter
+- **Databases & Cloud:** PostgreSQL, MySQL, Supabase
+
+## Top Projects
+- **DriveME:** End-to-end car rental management platform with live vehicle tracking, Customer & Admin portals (Spring Boot, React, MySQL).
+- **Secure-Law:** Privacy-focused client-side AI legal documentation assistant.
+- **Clothify:** Full-stack clothing e-commerce and inventory management platform.
+- **Posify:** Modern desktop/web POS system with AI demand forecasting.
+- **Blog Next:** Full-stack blogging platform built with Next.js.
+- **Sandakada:** Mobile application built with Flutter.
+
+## Links
+- **Portfolio:** https://ravindubuddhika.me/
+- **All Projects:** https://ravindubuddhika.me/projects
+- **GitHub:** https://github.com/Ravindu-Buddhika
+- **LinkedIn:** https://linkedin.com/in/ravindu-buddika-48a761369
+- **Instagram:** https://www.instagram.com/ravindu__buddhika
+- **Email:** ravindubuddhika1999@gmail.com
