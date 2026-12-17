@@ -4448,11 +4448,16 @@
                     targetRotX = -8 - ny * 12;
                 }, { passive: true });
 
+                let isMobCached = window.innerWidth <= 768;
+                window.addEventListener('resize', () => {
+                    isMobCached = window.innerWidth <= 768;
+                }, { passive: true });
+                aboutLaptopRig.style.willChange = 'transform';
+
                 function tickAboutLaptop() {
                     curRotY += (targetRotY - curRotY) * 0.08;
                     curRotX += (targetRotX - curRotX) * 0.08;
-                    const isMob = window.innerWidth <= 768;
-                    const scalePrefix = isMob ? 'scale(0.58) ' : '';
+                    const scalePrefix = isMobCached ? 'scale3d(0.58, 0.58, 0.58) ' : 'translate3d(0, 0, 0) ';
                     aboutLaptopRig.style.transform = `${scalePrefix}rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg)`;
                     requestAnimationFrame(tickAboutLaptop);
                 }
@@ -4669,7 +4674,12 @@
                 ctx.restore();
             }
 
+            let isDonutVisible = true;
+            let donutRafId = null;
+
             function renderDonutLoop() {
+                donutRafId = null;
+                if (!isDonutVisible) return;
                 ctx.clearRect(0, 0, cWidth, cHeight);
                 if (langData.length > 0) {
                     const m = getDonutMetrics();
@@ -4698,7 +4708,23 @@
                     ctx.fillText(active.name.toUpperCase(), m.cx, m.cy + 18);
                     ctx.restore();
                 }
-                requestAnimationFrame(renderDonutLoop);
+                if (isDonutVisible && !donutRafId) {
+                    donutRafId = requestAnimationFrame(renderDonutLoop);
+                }
+            }
+
+            const donutSection = document.getElementById('languages-scroll-section');
+            if (donutSection && 'IntersectionObserver' in window) {
+                const donutObserver = new IntersectionObserver((entries) => {
+                    isDonutVisible = entries[0]?.isIntersecting ?? true;
+                    if (isDonutVisible && !donutRafId) {
+                        donutRafId = requestAnimationFrame(renderDonutLoop);
+                    } else if (!isDonutVisible && donutRafId) {
+                        cancelAnimationFrame(donutRafId);
+                        donutRafId = null;
+                    }
+                }, { threshold: 0.05 });
+                donutObserver.observe(donutSection);
             }
 
             function hitTestDonut(clientX, clientY) {
@@ -4765,14 +4791,20 @@
 
             (async function fetchGitHubStats() {
                 const cacheKey = `gh_lang_stats_3d_${GITHUB_USERNAME}`;
-                const cachedInitial = localStorage.getItem(cacheKey);
-                if (cachedInitial) {
+                const TTL_MS = 24 * 60 * 60 * 1000;
+                const cachedRaw = localStorage.getItem(cacheKey);
+                if (cachedRaw) {
                     try {
-                        setupSlices(convertTotalsToSlices(JSON.parse(cachedInitial)));
+                        const parsed = JSON.parse(cachedRaw);
+                        const data = parsed && parsed.data ? parsed.data : parsed;
+                        setupSlices(convertTotalsToSlices(data));
+                        if (parsed && parsed.timestamp && (Date.now() - parsed.timestamp) < TTL_MS) {
+                            return; // Fresh cache (< 24h), skip GitHub API calls
+                        }
                     } catch (_) { }
                 }
 
-                // Wait for critical preloader assets to finish so 30+ GitHub API calls don't saturate bandwidth
+                // Wait for critical preloader assets to finish so GitHub API calls don't saturate bandwidth
                 if (window.__rbPreloaderDonePromise) {
                     try {
                         await window.__rbPreloaderDonePromise;
@@ -4795,17 +4827,12 @@
                         }
                     }));
                     if (Object.keys(languageTotals).length > 0) {
-                        localStorage.setItem(cacheKey, JSON.stringify(languageTotals));
+                        localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), data: languageTotals }));
                         setupSlices(convertTotalsToSlices(languageTotals));
                         return;
                     }
-                } catch (err) {
-                    const cached = localStorage.getItem(cacheKey);
-                    if (cached) {
-                        try {
-                            setupSlices(convertTotalsToSlices(JSON.parse(cached)));
-                        } catch (_) { }
-                    }
+                } catch (_) {
+                    // Fallback slices are already rendered
                 }
             })();
         })();
@@ -5308,10 +5335,24 @@
             let targetProgress = 0;
             let currentProgress = 0;
 
+            let projWrapperTop = 0;
+            let projMaxScroll = 1;
+            let projScrollTicking = false;
+            rig.style.willChange = 'transform';
+
+            function cacheProjectsMetrics() {
+                projWrapperTop = wrapper.offsetTop;
+                projMaxScroll = Math.max(1, wrapper.offsetHeight - window.innerHeight);
+            }
+            cacheProjectsMetrics();
+            window.addEventListener('resize', () => {
+                cacheProjectsMetrics();
+                syncProjectsScroll();
+            }, { passive: true });
+
             function syncProjectsScroll() {
-                const rect = wrapper.getBoundingClientRect();
-                const maxScroll = Math.max(1, wrapper.offsetHeight - window.innerHeight);
-                const ratio = Math.max(0, Math.min(1, -rect.top / maxScroll));
+                projScrollTicking = false;
+                const ratio = Math.max(0, Math.min(1, (window.scrollY - projWrapperTop) / projMaxScroll));
                 const projectPhaseRatio = Math.min(1, ratio / 0.78);
                 targetProgress = projectPhaseRatio * (loadedProjects.length - 1);
                 if (gridEl && seeAllPanel) {
@@ -5321,7 +5362,12 @@
                 }
             }
 
-            window.addEventListener('scroll', syncProjectsScroll, { passive: true });
+            window.addEventListener('scroll', () => {
+                if (!projScrollTicking) {
+                    requestAnimationFrame(syncProjectsScroll);
+                    projScrollTicking = true;
+                }
+            }, { passive: true });
             syncProjectsScroll();
 
             function tickProjects3DRig() {
@@ -5509,36 +5555,62 @@
             const progressFill = document.getElementById('beyondProgressFill');
             if (!wrapper || !strip) return;
 
-            const parallaxImgs = Array.from(strip.querySelectorAll('.beyond-parallax-img'));
+            const parallaxItems = Array.from(strip.querySelectorAll('.beyond-parallax-img')).map((img) => ({
+                img,
+                left: 0,
+                width: 0
+            }));
+            strip.style.willChange = 'transform';
+
+            let beyondTop = 0;
+            let beyondMaxScroll = 0;
+            let beyondMaxTranslateX = 0;
+            let beyondVw = window.innerWidth;
+            let beyondTicking = false;
+
+            function cacheBeyondMetrics() {
+                beyondVw = window.innerWidth;
+                beyondTop = wrapper.offsetTop;
+                beyondMaxScroll = Math.max(0, wrapper.offsetHeight - window.innerHeight);
+                beyondMaxTranslateX = Math.max(0, strip.scrollWidth - beyondVw + (beyondVw * 0.08));
+                parallaxItems.forEach((item) => {
+                    const parent = item.img.parentElement;
+                    item.left = parent.offsetLeft;
+                    item.width = parent.offsetWidth;
+                });
+            }
 
             function updateBeyondScroll() {
-                const rect = wrapper.getBoundingClientRect();
-                const maxScrollable = wrapper.offsetHeight - window.innerHeight;
-                if (maxScrollable <= 0) return;
+                beyondTicking = false;
+                if (beyondMaxScroll <= 0) return;
 
-                const progress = Math.min(1, Math.max(0, -rect.top / maxScrollable));
-
-                const maxTranslateX = Math.max(0, strip.scrollWidth - window.innerWidth + (window.innerWidth * 0.08));
-                const currentX = -(progress * maxTranslateX);
+                const progress = Math.min(1, Math.max(0, (window.scrollY - beyondTop) / beyondMaxScroll));
+                const currentX = -(progress * beyondMaxTranslateX);
                 strip.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
 
                 if (progressFill) {
                     progressFill.style.width = `${(progress * 100).toFixed(2)}%`;
                 }
 
-                const vw = window.innerWidth;
-                parallaxImgs.forEach((img) => {
-                    const cardRect = img.parentElement.getBoundingClientRect();
-                    const cardProgress = Math.min(1, Math.max(0, (vw - cardRect.left) / (vw + cardRect.width)));
+                parallaxItems.forEach((item) => {
+                    const visualLeft = item.left + currentX;
+                    const cardProgress = Math.min(1, Math.max(0, (beyondVw - visualLeft) / (beyondVw + item.width)));
                     const posX = (1 - cardProgress) * 100;
-                    img.style.objectPosition = `${posX.toFixed(1)}% 50%`;
+                    item.img.style.objectPosition = `${posX.toFixed(1)}% 50%`;
                 });
             }
 
+            cacheBeyondMetrics();
             window.addEventListener('scroll', () => {
-                requestAnimationFrame(updateBeyondScroll);
+                if (!beyondTicking) {
+                    requestAnimationFrame(updateBeyondScroll);
+                    beyondTicking = true;
+                }
             }, { passive: true });
-            window.addEventListener('resize', updateBeyondScroll);
+            window.addEventListener('resize', () => {
+                cacheBeyondMetrics();
+                updateBeyondScroll();
+            }, { passive: true });
             updateBeyondScroll();
         })();
 
@@ -5708,17 +5780,37 @@
                     const wrapper = document.getElementById('insights-section');
                     const viewport = grid.parentElement;
                     if (wrapper && viewport) {
-                        const updateInsightsScroll = () => {
-                            const rect = wrapper.getBoundingClientRect();
-                            const maxScroll = wrapper.offsetHeight - window.innerHeight;
-                            if (maxScroll <= 0) return;
-                            const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
-                            const ratio = scrolled / maxScroll;
-                            const maxTranslate = Math.max(0, grid.scrollWidth - viewport.clientWidth);
-                            grid.style.transform = `translateX(${-(1 - ratio) * maxTranslate}px)`;
+                        grid.style.willChange = 'transform';
+                        let insTop = 0;
+                        let insMaxScroll = 0;
+                        let insMaxTranslate = 0;
+                        let insTicking = false;
+
+                        const cacheInsightsMetrics = () => {
+                            insTop = wrapper.offsetTop;
+                            insMaxScroll = Math.max(0, wrapper.offsetHeight - window.innerHeight);
+                            insMaxTranslate = Math.max(0, grid.scrollWidth - viewport.clientWidth);
                         };
-                        window.addEventListener('scroll', updateInsightsScroll, { passive: true });
-                        window.addEventListener('resize', updateInsightsScroll, { passive: true });
+
+                        const updateInsightsScroll = () => {
+                            insTicking = false;
+                            if (insMaxScroll <= 0) return;
+                            const scrolled = Math.min(Math.max(window.scrollY - insTop, 0), insMaxScroll);
+                            const ratio = scrolled / insMaxScroll;
+                            grid.style.transform = `translate3d(${(-(1 - ratio) * insMaxTranslate).toFixed(1)}px, 0, 0)`;
+                        };
+
+                        cacheInsightsMetrics();
+                        window.addEventListener('scroll', () => {
+                            if (!insTicking) {
+                                requestAnimationFrame(updateInsightsScroll);
+                                insTicking = true;
+                            }
+                        }, { passive: true });
+                        window.addEventListener('resize', () => {
+                            cacheInsightsMetrics();
+                            updateInsightsScroll();
+                        }, { passive: true });
                         updateInsightsScroll();
                     }
                 })
