@@ -1,5 +1,23 @@
 ﻿[
   {
+    "id": 4,
+    "category": "PORTFOLIO LAUNCH",
+    "date": "Recently",
+    "readTime": "1 min read",
+    "likes": 0,
+    "comments": 0,
+    "title": "My New Portfolio Website Is Officially Live!",
+    "content": "My new portfolio website is officially live!\n\nInstead of a cluttered template, I wanted to build something with a minimal dark aesthetic that truly reflects my journey, engineering experience, and the full-stack projects I’ve been working on.\n\nIt’s also fully responsive across desktop and mobile.\n\nTake a look around and let me know what you think—honest UI/UX feedback is always welcome! 👇",
+    "hashtags": [
+      "#WebDevelopment",
+      "#Portfolio",
+      "#FullStackDeveloper",
+      "#SoftwareEngineering",
+      "#UIUX"
+    ],
+    "image": "img/4ff720ff-ed00-4ed1-b30d-ff5837dfb855.webp"
+  },
+  {
     "id": 1,
     "category": "INTERNSHIP JOURNEY",
     "date": "Recently",
