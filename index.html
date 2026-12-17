@@ -110,15 +110,15 @@
     <link rel="icon" type="image/svg+xml" href="img/Gemini_Generated_Image_v86c3tv86c3tv86c.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="img/WhatsApp%20Image%202025-12-20%20at%2008.43.54.webp" fetchpriority="high">
     <link
         href="https://fonts.googleapis.com/css2?family=Audiowide&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" media="print" onload="this.media='all'">
 
     <style>
         * {
@@ -169,7 +169,6 @@
             width: 74px;
             height: 74px;
             display: block;
-            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.12));
             animation: rbLogoBlinkPulse 2.8s ease-in-out infinite;
             user-select: none;
         }
@@ -224,13 +223,11 @@
             100% {
                 opacity: 0.92;
                 transform: scale(0.97);
-                filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.08));
             }
 
             50% {
                 opacity: 1;
                 transform: scale(1.04);
-                filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.16));
             }
         }
 
@@ -434,7 +431,6 @@
             padding: 0 84px;
             width: max-content;
             will-change: transform;
-            transition: transform 0.08s linear;
         }
 
         .insights-header-col {
@@ -865,6 +861,7 @@
         }
 
         .hero-bg-img {
+            will-change: transform, opacity;
             width: 100%;
             max-width: 470px;
             height: 76vh;
@@ -2440,12 +2437,17 @@
             height: 100%;
             object-fit: cover;
             object-position: 100% 50%;
-            will-change: object-position, transform;
-            transition: transform 0.6s ease;
         }
 
-        .beyond-parallax-card:hover .beyond-parallax-img {
-            transform: scale(1.04);
+        /* Desktop only: image is wider than the card so it can slide +/-70px without showing gaps.
+           Keep the 140px / 70px values in sync with PARALLAX_RANGE_PX in the JS (width extra = 2 x range). */
+        @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+            .beyond-parallax-img {
+                width: calc(100% + 140px);
+                max-width: none;
+                margin-left: -70px;
+                will-change: transform;
+            }
         }
 
         .beyond-card-overlay {
@@ -3109,6 +3111,7 @@
             }
 
             .hero-bg-img {
+            will-change: transform, opacity;
                 position: relative;
                 width: 340px;
                 max-width: 88vw;
@@ -3457,6 +3460,42 @@
                 grid-template-columns: repeat(2, 1fr);
             }
         }
+
+        /* ================= PERF PATCH ================= */
+        .sticky-slide-frame { min-height: 100vh; min-height: 100svh; }
+        .projects-3d-sticky-stage,
+        .beyond-sticky-stage,
+        .insights-sticky-stage { height: 100vh; height: 100svh; }
+
+        /* JS toggles this class when a section is offscreen */
+        .is-offscreen,
+        .is-offscreen * { animation-play-state: paused !important; }
+
+        /* hidden laptop/phone layer must not be painted */
+        .device-morph-layer { transition: opacity .22s ease, transform .35s cubic-bezier(.22,1,.36,1), visibility 0s linear .35s; }
+        .device-morph-layer.is-active { visibility: visible; transition-delay: 0s; }
+        .device-morph-layer.is-hidden { visibility: hidden; }
+
+        /* prevent layout shift when project text swaps */
+        .proj-active-desc { min-height: 10.7em; }
+        .about-stat-num { font-variant-numeric: tabular-nums; }
+
+        @media (max-width: 768px) {
+          .sticky-slide-frame, #projects-section, #beyond-code-section, #insights-section { box-shadow: none !important; }
+
+          .navbar { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background-color: rgba(0,0,0,.92) !important; }
+          .offcanvas-backdrop, .modal-backdrop { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background-color: rgba(0,0,0,.6) !important; }
+          .project-glass-drawer, .insight-drawer, .mobile-glass-drawer { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(12,13,18,.98) !important; }
+          .image-lightbox-overlay { background: rgba(0,0,0,.95); }
+          .image-lightbox-overlay, .lightbox-nav-btn, .insight-cat-pill,
+          .screen-slide-arrow, .screen-slide-dots, .hero-btn { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+          .tech-loop-box { perspective: none; box-shadow: none; }
+          .tech-columns-wrap { transform: none; transform-style: flat; }
+          .tech-loop-card { box-shadow: none; }
+
+          .proj-active-desc { min-height: 12em; }
+        }
     </style>
 </head>
 
@@ -3742,7 +3781,7 @@
                                         <div class="css-phone-screen">
                                             <div class="css-dynamic-island"></div>
                                             <div class="css-screen-glare"></div>
-                                            <img src="img/Sandakada mobile (1).webp" id="projPhoneScreenImg"
+                                            <img src="img/Sandakada mobile (1).webp" id="projPhoneScreenImg" loading="lazy"
                                                 alt="Mobile Project Screen Preview">
                                             <div class="device-screen-slider-ui">
                                                 <button type="button" class="screen-slide-arrow" id="phoneSlidePrev"
@@ -4295,9 +4334,12 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
         crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
     <script>
+        // Shared scroll position: read once per scroll event (layout is clean here), reused by all rAF handlers.
+        window.__scrollY = window.scrollY || 0;
+        window.addEventListener('scroll', () => { window.__scrollY = window.scrollY; }, { passive: true });
+
         // ================= SMART RB PRELOADER (REAL CRITICAL ASSET READINESS + PROGRESS + LAZY BACKGROUND PRELOAD) =================
         (function initRbPreloader() {
             const preloader = document.getElementById('rbPreloaderOverlay');
@@ -4312,31 +4354,19 @@
             const criticalAssets = [
                 'img/WhatsApp Image 2025-12-20 at 08.43.54.webp',
                 'img/portfolio.webp',
-                'img/Driveme.webp',
-                'img/SECUREAI.webp',
-                'img/CLOTHIFY.webp',
-                'img/POSIFY.webp',
-                'img/Blognext.webp',
-                'img/Sandakada mobile (1).webp'
+                'img/Driveme.webp'
             ];
 
             // Secondary project slides (preloaded quietly in background AFTER site opens so initial load is fast)
             const deferredProjectAssets = [
+                'img/SECUREAI.webp',
+                'img/CLOTHIFY.webp',
                 'img/Screenshot (549).webp',
                 'img/Screenshot (509).webp',
                 'img/secureai-chat.webp',
                 'img/secureai-pdf.webp',
                 'img/CLOTHIFY_orderPage.webp',
-                'img/CLOTHIFY_products.webp',
-                'img/posify order.webp',
-                'img/posify ai.webp',
-                'img/blog next home.webp',
-                'img/blog next pro.webp',
-                'img/sandakada mobile (2).webp',
-                'img/sandakada mobile (3).webp',
-                'img/sandakada.webp',
-                'img/sandakada home.webp',
-                'img/sandakada delivery.webp'
+                'img/CLOTHIFY_products.webp'
             ];
 
             let loadedCount = 0;
@@ -4428,6 +4458,7 @@
                 // Warm up secondary project slides in the background without blocking UI
                 const scheduleIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 400));
                 scheduleIdle(() => {
+                    document.querySelectorAll('.beyond-parallax-img').forEach((img) => { img.loading = 'eager'; });
                     deferredProjectAssets.forEach((src) => {
                         if (window.__portfolioImageCache[src]) return;
                         const bgImg = retainWarmImage(src, false);
@@ -4437,7 +4468,14 @@
             });
         })();
 
-        AOS.init();
+        (function pauseOffscreenAnimations() {
+            if (!('IntersectionObserver' in window)) return;
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
+            }, { rootMargin: '100px' });
+            ['#hero-section', '.tech-loop-box', '.endorsements-marquee-wrap']
+                .forEach(sel => document.querySelectorAll(sel).forEach(el => io.observe(el)));
+        })();
 
         // Live Typed.js Text inside Frame 2 (Monochrome White)
         new Typed("#typed-text", {
@@ -4508,36 +4546,34 @@
             const aboutStage = document.getElementById('aboutLaptopStage');
 
             if (aboutLaptopRig && aboutStage) {
-                let targetRotY = 22;
-                let targetRotX = -8;
-                let curRotY = 22;
-                let curRotX = -8;
+                // mouse tilt only on real-mouse devices; touch devices keep the static CSS pose (no rAF loop)
+                if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    let targetRotY = 22, targetRotX = -8, curRotY = 22, curRotX = -8, rafId = null;
+                    let isMob = window.innerWidth <= 768;
+                    window.addEventListener('resize', () => { isMob = window.innerWidth <= 768; }, { passive: true });
+                    aboutLaptopRig.style.willChange = 'transform';
 
-                window.addEventListener('mousemove', (e) => {
-                    const rect = aboutStage.getBoundingClientRect();
-                    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-                    const cx = rect.left + rect.width * 0.5;
-                    const cy = rect.top + rect.height * 0.5;
-                    const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (window.innerWidth * 0.45)));
-                    const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight * 0.45)));
-                    targetRotY = 20 + nx * 18;
-                    targetRotX = -8 - ny * 12;
-                }, { passive: true });
+                    function tickAboutLaptop() {
+                        curRotY += (targetRotY - curRotY) * 0.08;
+                        curRotX += (targetRotX - curRotX) * 0.08;
+                        const prefix = isMob ? 'scale3d(0.58, 0.58, 0.58) ' : '';
+                        aboutLaptopRig.style.transform = `${prefix}rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg)`;
+                        const moving = Math.abs(targetRotY - curRotY) > 0.02 || Math.abs(targetRotX - curRotX) > 0.02;
+                        rafId = moving ? requestAnimationFrame(tickAboutLaptop) : null;
+                    }
 
-                let isMobCached = window.innerWidth <= 768;
-                window.addEventListener('resize', () => {
-                    isMobCached = window.innerWidth <= 768;
-                }, { passive: true });
-                aboutLaptopRig.style.willChange = 'transform';
-
-                function tickAboutLaptop() {
-                    curRotY += (targetRotY - curRotY) * 0.08;
-                    curRotX += (targetRotX - curRotX) * 0.08;
-                    const scalePrefix = isMobCached ? 'scale3d(0.58, 0.58, 0.58) ' : 'translate3d(0, 0, 0) ';
-                    aboutLaptopRig.style.transform = `${scalePrefix}rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg)`;
-                    requestAnimationFrame(tickAboutLaptop);
+                    window.addEventListener('mousemove', (e) => {
+                        const rect = aboutStage.getBoundingClientRect();
+                        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+                        const cx = rect.left + rect.width * 0.5;
+                        const cy = rect.top + rect.height * 0.5;
+                        const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (window.innerWidth * 0.45)));
+                        const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight * 0.45)));
+                        targetRotY = 20 + nx * 18;
+                        targetRotX = -8 - ny * 12;
+                        if (!rafId) rafId = requestAnimationFrame(tickAboutLaptop);
+                    }, { passive: true });
                 }
-                requestAnimationFrame(tickAboutLaptop);
             }
 
             const statsSection = document.getElementById('stats-section');
@@ -4617,6 +4653,8 @@
             let hoveredSlice = -1;
             let cWidth = 460;
             let cHeight = 400;
+            let lastDonutKey = '';
+            let lastWinW = window.innerWidth;
 
             function setupSlices(rawItems) {
                 let cursorAngle = -Math.PI * 0.65;
@@ -4687,9 +4725,14 @@
                 canvas.width = cWidth * dpr;
                 canvas.height = cHeight * dpr;
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                lastDonutKey = '';
             }
             resizeCanvas();
-            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('resize', () => {
+                if (window.innerWidth === lastWinW) return;   // ignore mobile URL-bar height changes
+                lastWinW = window.innerWidth;
+                resizeCanvas();
+            });
 
             function getDonutMetrics() {
                 const cx = cWidth / 2;
@@ -4754,39 +4797,41 @@
             let donutRafId = null;
 
             function renderDonutLoop() {
-                donutRafId = null;
-                if (!isDonutVisible) return;
+                donutRafId = isDonutVisible ? requestAnimationFrame(renderDonutLoop) : null;
+                if (!langData.length) return;
+
+                const focused = hoveredSlice !== -1 ? hoveredSlice : activeSlice;
+                langData.forEach((d, idx) => {
+                    d.targetLift = idx === focused ? 24 : 0;
+                    const diff = d.targetLift - d.lift;
+                    d.lift = Math.abs(diff) > 0.1 ? d.lift + diff * 0.14 : d.targetLift;
+                });
+
+                // nothing changed -> skip the expensive 3D redraw
+                const key = focused + '|' + cWidth + 'x' + cHeight + '|' +
+                    langData.map(d => d.lift.toFixed(1) + ':' + d.pct).join(',');
+                if (key === lastDonutKey) return;
+                lastDonutKey = key;
+
                 ctx.clearRect(0, 0, cWidth, cHeight);
-                if (langData.length > 0) {
-                    const m = getDonutMetrics();
-                    const focused = hoveredSlice !== -1 ? hoveredSlice : activeSlice;
+                const m = getDonutMetrics();
 
-                    langData.forEach((d, idx) => {
-                        d.targetLift = idx === focused ? 24 : 0;
-                        d.lift += (d.targetLift - d.lift) * 0.14;
-                    });
+                langData
+                    .map((d, i) => ({ d, i, depthKey: Math.sin(d.midAngle) }))
+                    .sort((a, b) => a.depthKey - b.depthKey)
+                    .forEach(({ d }) => drawExtrudedSlice(d, m));
 
-                    const ordered = langData
-                        .map((d, i) => ({ d, i, depthKey: Math.sin(d.midAngle) }))
-                        .sort((a, b) => a.depthKey - b.depthKey);
-
-                    ordered.forEach(({ d }) => drawExtrudedSlice(d, m));
-
-                    const active = langData[focused] || langData[0];
-                    ctx.save();
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '800 26px "Audiowide", sans-serif';
-                    ctx.fillText(active.pct.toFixed(1) + '%', m.cx, m.cy - 6);
-                    ctx.fillStyle = active.color;
-                    ctx.font = '700 12px "Audiowide", sans-serif';
-                    ctx.fillText(active.name.toUpperCase(), m.cx, m.cy + 18);
-                    ctx.restore();
-                }
-                if (isDonutVisible && !donutRafId) {
-                    donutRafId = requestAnimationFrame(renderDonutLoop);
-                }
+                const active = langData[focused] || langData[0];
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 26px "Audiowide", sans-serif';
+                ctx.fillText(active.pct.toFixed(1) + '%', m.cx, m.cy - 6);
+                ctx.fillStyle = active.color;
+                ctx.font = '700 12px "Audiowide", sans-serif';
+                ctx.fillText(active.name.toUpperCase(), m.cx, m.cy + 18);
+                ctx.restore();
             }
 
             const donutSection = document.getElementById('languages-scroll-section');
@@ -4976,24 +5021,6 @@
                             </div>
                         </div>
                     `;
-
-                    // Scroll-driven horizontal track (opposite side of Beyond Code)
-                    const wrapper = document.getElementById('insights-section');
-                    const viewport = grid.parentElement;
-                    if (wrapper && viewport) {
-                        const updateInsightsScroll = () => {
-                            const rect = wrapper.getBoundingClientRect();
-                            const maxScroll = wrapper.offsetHeight - window.innerHeight;
-                            if (maxScroll <= 0) return;
-                            const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
-                            const ratio = scrolled / maxScroll;
-                            const maxTranslate = Math.max(0, grid.scrollWidth - viewport.clientWidth);
-                            grid.style.transform = `translateX(${-ratio * maxTranslate}px)`;
-                        };
-                        window.addEventListener('scroll', updateInsightsScroll, { passive: true });
-                        window.addEventListener('resize', updateInsightsScroll, { passive: true });
-                        updateInsightsScroll();
-                    }
                 }).join('');
             }
         })();
@@ -5224,6 +5251,12 @@
             if (!wrapper || !rig) return;
 
             loadedProjects = fallbackProjectsData.slice(0, 3);
+            // no mobile project on the homepage -> remove the heavy 3D phone (17 slices) entirely
+            if (!loadedProjects.some(isMobileFormFactorProject) && phoneLayer) phoneLayer.remove();
+
+            let projectsInView = true;
+            new IntersectionObserver(([e]) => { projectsInView = e.isIntersecting; }, { rootMargin: '100px' }).observe(wrapper);
+
             const gridEl = document.getElementById('projects3dGrid');
             const seeAllPanel = document.getElementById('projSeeAllPanel');
 
@@ -5344,6 +5377,7 @@
                 const imgs = getDeviceScreenImages(p);
                 if (imgs.length > 1) {
                     screenSliderTimer = setInterval(() => {
+                        if (document.hidden || !projectsInView) return;
                         setDeviceScreenImage(activeSlideIndex + 1, true);
                     }, 2600);
                 }
@@ -5410,32 +5444,42 @@
 
             let targetProgress = 0;
             let currentProgress = 0;
-
             let projWrapperTop = 0;
             let projMaxScroll = 1;
             let projScrollTicking = false;
+            let rigRaf = null;
+            let lastShowSeeMore = null;
+            const projStage = wrapper.querySelector('.projects-3d-sticky-stage');
             rig.style.willChange = 'transform';
 
             function cacheProjectsMetrics() {
                 projWrapperTop = wrapper.offsetTop;
-                projMaxScroll = Math.max(1, wrapper.offsetHeight - window.innerHeight);
+                projMaxScroll = Math.max(1, wrapper.offsetHeight - (projStage ? projStage.offsetHeight : window.innerHeight));
             }
             cacheProjectsMetrics();
+
+            let projW = window.innerWidth;
             window.addEventListener('resize', () => {
+                if (window.innerWidth === projW) return;   // ignore URL-bar height changes
+                projW = window.innerWidth;
                 cacheProjectsMetrics();
                 syncProjectsScroll();
             }, { passive: true });
 
             function syncProjectsScroll() {
                 projScrollTicking = false;
-                const ratio = Math.max(0, Math.min(1, (window.scrollY - projWrapperTop) / projMaxScroll));
+                const ratio = Math.max(0, Math.min(1, (window.__scrollY - projWrapperTop) / projMaxScroll));
                 const projectPhaseRatio = Math.min(1, ratio / 0.78);
                 targetProgress = projectPhaseRatio * (loadedProjects.length - 1);
                 if (gridEl && seeAllPanel) {
                     const showSeeMore = ratio >= 0.86;
-                    gridEl.classList.toggle('is-shifted-left', showSeeMore);
-                    seeAllPanel.classList.toggle('is-visible', showSeeMore);
+                    if (showSeeMore !== lastShowSeeMore) {
+                        lastShowSeeMore = showSeeMore;
+                        gridEl.classList.toggle('is-shifted-left', showSeeMore);
+                        seeAllPanel.classList.toggle('is-visible', showSeeMore);
+                    }
                 }
+                if (!rigRaf) rigRaf = requestAnimationFrame(tickProjects3DRig);
             }
 
             window.addEventListener('scroll', () => {
@@ -5444,7 +5488,6 @@
                     projScrollTicking = true;
                 }
             }, { passive: true });
-            syncProjectsScroll();
 
             function tickProjects3DRig() {
                 currentProgress += (targetProgress - currentProgress) * 0.09;
@@ -5454,7 +5497,6 @@
                 const midCurve = Math.sin(frac * Math.PI);
                 const tiltX = -7 + midCurve * 9;
                 const scalePulse = 1 - midCurve * 0.08;
-
                 rig.style.transform = `scale(${scalePulse.toFixed(4)}) rotateX(${tiltX.toFixed(2)}deg) rotateY(${spinY.toFixed(2)}deg)`;
 
                 const nearestIdx = Math.max(0, Math.min(loadedProjects.length - 1, Math.round(currentProgress)));
@@ -5463,9 +5505,11 @@
                     applyActiveProjectToStage(activeProjectIdx, true);
                 }
 
-                requestAnimationFrame(tickProjects3DRig);
+                // stop the loop once it has settled; scrolling restarts it
+                rigRaf = Math.abs(targetProgress - currentProgress) > 0.0002
+                    ? requestAnimationFrame(tickProjects3DRig) : null;
             }
-            requestAnimationFrame(tickProjects3DRig);
+            syncProjectsScroll();
         })();
 
         // ================= FULLSCREEN IMAGE LIGHTBOX CONTROLLER (PROJECTS DRAWER & BEYOND CODE) =================
@@ -5630,24 +5674,28 @@
             const strip = document.getElementById('beyondHorizontalStrip');
             const progressFill = document.getElementById('beyondProgressFill');
             if (!wrapper || !strip) return;
+            const stage = wrapper.querySelector('.beyond-sticky-stage');
 
-            const parallaxItems = Array.from(strip.querySelectorAll('.beyond-parallax-img')).map((img) => ({
-                img,
-                left: 0,
-                width: 0
-            }));
+            // Parallax only on desktop (mouse) devices. Must match the CSS media query + 70px/140px values.
+            const PARALLAX_RANGE_PX = 70;
+            const parallaxMQ = window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
+            let parallaxOn = parallaxMQ.matches;
+
+            const parallaxItems = Array.from(strip.querySelectorAll('.beyond-parallax-img')).map((img) => ({ img, left: 0, width: 0 }));
             strip.style.willChange = 'transform';
+            if (progressFill) {
+                progressFill.style.width = '100%';
+                progressFill.style.transformOrigin = 'left center';
+                progressFill.style.transform = 'scaleX(0)';
+            }
 
-            let beyondTop = 0;
-            let beyondMaxScroll = 0;
-            let beyondMaxTranslateX = 0;
-            let beyondVw = window.innerWidth;
-            let beyondTicking = false;
+            let beyondTop = 0, beyondMaxScroll = 0, beyondMaxTranslateX = 0, beyondVw = window.innerWidth;
+            let beyondTicking = false, lastProgress = -1;
 
             function cacheBeyondMetrics() {
                 beyondVw = window.innerWidth;
                 beyondTop = wrapper.offsetTop;
-                beyondMaxScroll = Math.max(0, wrapper.offsetHeight - window.innerHeight);
+                beyondMaxScroll = Math.max(0, wrapper.offsetHeight - (stage ? stage.offsetHeight : window.innerHeight));
                 beyondMaxTranslateX = Math.max(0, strip.scrollWidth - beyondVw + (beyondVw * 0.08));
                 parallaxItems.forEach((item) => {
                     const parent = item.img.parentElement;
@@ -5659,32 +5707,46 @@
             function updateBeyondScroll() {
                 beyondTicking = false;
                 if (beyondMaxScroll <= 0) return;
+                const progress = Math.min(1, Math.max(0, (window.__scrollY - beyondTop) / beyondMaxScroll));
+                if (Math.abs(progress - lastProgress) < 0.0002) return;
+                lastProgress = progress;
 
-                const progress = Math.min(1, Math.max(0, (window.scrollY - beyondTop) / beyondMaxScroll));
                 const currentX = -(progress * beyondMaxTranslateX);
                 strip.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
+                if (progressFill) progressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
 
-                if (progressFill) {
-                    progressFill.style.width = `${(progress * 100).toFixed(2)}%`;
-                }
+                if (!parallaxOn) return;   // mobile / touch: no image parallax at all
 
                 parallaxItems.forEach((item) => {
                     const visualLeft = item.left + currentX;
+                    if (visualLeft > beyondVw + 80 || visualLeft + item.width < -80) return; // skip offscreen cards
                     const cardProgress = Math.min(1, Math.max(0, (beyondVw - visualLeft) / (beyondVw + item.width)));
-                    const posX = (1 - cardProgress) * 100;
-                    item.img.style.objectPosition = `${posX.toFixed(1)}% 50%`;
+                    const shiftX = (cardProgress - 0.5) * 2 * PARALLAX_RANGE_PX;   // -70px .. +70px
+                    item.img.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0)`;
                 });
             }
 
+            function onParallaxModeChange(e) {
+                parallaxOn = e.matches;
+                if (!parallaxOn) parallaxItems.forEach((item) => { item.img.style.transform = ''; });
+                cacheBeyondMetrics();
+                lastProgress = -1;
+                updateBeyondScroll();
+            }
+            if (parallaxMQ.addEventListener) parallaxMQ.addEventListener('change', onParallaxModeChange);
+            else if (parallaxMQ.addListener) parallaxMQ.addListener(onParallaxModeChange);
+
             cacheBeyondMetrics();
             window.addEventListener('scroll', () => {
-                if (!beyondTicking) {
-                    requestAnimationFrame(updateBeyondScroll);
-                    beyondTicking = true;
-                }
+                if (!beyondTicking) { requestAnimationFrame(updateBeyondScroll); beyondTicking = true; }
             }, { passive: true });
+
+            let beyondW = window.innerWidth;
             window.addEventListener('resize', () => {
+                if (window.innerWidth === beyondW) return;
+                beyondW = window.innerWidth;
                 cacheBeyondMetrics();
+                lastProgress = -1;
                 updateBeyondScroll();
             }, { passive: true });
             updateBeyondScroll();
@@ -5740,7 +5802,7 @@
 
             const checkFrames = () => {
                 ticking = false;
-                const probeY = window.scrollY + cachedNavHeight;
+                const probeY = window.__scrollY + cachedNavHeight;
                 let currentId = cachedFrames[0]?.id || frames[0].id;
 
                 for (const frame of cachedFrames) {
@@ -5751,7 +5813,7 @@
 
                 if (currentId !== activeFrameId) {
                     activeFrameId = currentId;
-                    if (window.scrollY > 20) {
+                    if (window.__scrollY > 20) {
                         triggerLine();
                     }
                 }
@@ -5877,14 +5939,14 @@
 
                         const cacheInsightsMetrics = () => {
                             insTop = wrapper.offsetTop;
-                            insMaxScroll = Math.max(0, wrapper.offsetHeight - window.innerHeight);
+                            insMaxScroll = Math.max(0, wrapper.offsetHeight - viewport.parentElement.offsetHeight);
                             insMaxTranslate = Math.max(0, grid.scrollWidth - viewport.clientWidth);
                         };
 
                         const updateInsightsScroll = () => {
                             insTicking = false;
                             if (insMaxScroll <= 0) return;
-                            const scrolled = Math.min(Math.max(window.scrollY - insTop, 0), insMaxScroll);
+                            const scrolled = Math.min(Math.max(window.__scrollY - insTop, 0), insMaxScroll);
                             const ratio = scrolled / insMaxScroll;
                             grid.style.transform = `translate3d(${(-(1 - ratio) * insMaxTranslate).toFixed(1)}px, 0, 0)`;
                         };
@@ -5896,7 +5958,10 @@
                                 insTicking = true;
                             }
                         }, { passive: true });
+                        let insW = window.innerWidth;
                         window.addEventListener('resize', () => {
+                            if (window.innerWidth === insW) return;   // ignore URL-bar height changes
+                            insW = window.innerWidth;
                             cacheInsightsMetrics();
                             updateInsightsScroll();
                         }, { passive: true });
